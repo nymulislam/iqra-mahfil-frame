@@ -12,7 +12,7 @@ export interface ActivityEvent {
   time: number; // timestamp
 }
 
-type CountryCount = { country: string; count: number };
+export type CountryCount = { country: string; count: number; active?: number };
 
 interface LiveTrackingContextType {
   totalVisitors: number | null;

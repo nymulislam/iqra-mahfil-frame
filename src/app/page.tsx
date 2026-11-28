@@ -18,6 +18,7 @@ import { TabBar } from '@/components/TabBar';
 import { CalendarModal } from '@/components/CalendarModal';
 import { ScrollReveal } from '@/components/ScrollReveal';
 import { ScrollProgressBar } from '@/components/ScrollProgressBar';
+import { FirstVisitIntro } from '@/components/FirstVisitIntro';
 
 export default function HomePage() {
   const [modalState, setModalState] = useState<{
@@ -56,6 +57,9 @@ export default function HomePage() {
         color: 'var(--text-main)',
       }}
     >
+      {/* First-Visit Welcome Entrance Curtain */}
+      <FirstVisitIntro />
+
       {/* Top Scroll Reading Progress Bar */}
       <ScrollProgressBar />
 

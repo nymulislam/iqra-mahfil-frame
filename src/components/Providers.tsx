@@ -6,6 +6,7 @@ import { LanguageProvider } from '@/context/LanguageContext';
 import { LiveTrackingProvider } from '@/context/LiveTrackingContext';
 import { FrameModalProvider } from '@/context/FrameModalContext';
 import { SmoothScrollProvider } from './SmoothScroll';
+import { InteractiveCursor } from './InteractiveCursor';
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
@@ -15,6 +16,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
           <LanguageProvider>
             <LiveTrackingProvider>
               <FrameModalProvider>
+                <InteractiveCursor />
                 {children}
               </FrameModalProvider>
             </LiveTrackingProvider>

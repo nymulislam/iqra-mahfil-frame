@@ -40,9 +40,9 @@ function ScholarCard({
         e.stopPropagation();
         onSelect(spk);
       }}
-      className={`catalis-card p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between group transition-shadow duration-300 cursor-pointer ${colClass} ${
+      className={`catalis-card p-3.5 sm:p-4 lg:p-5 flex flex-col justify-between group transition-[transform,box-shadow,border-color] duration-300 cursor-pointer ${colClass} ${
         isCenter
-          ? 'shadow-lg shadow-sky-950/6 border-sky-300/80 ring-1 ring-sky-400/20 hover:border-sky-400'
+          ? 'shadow-lg shadow-sky-950/6 border-sky-300/80 ring-1 ring-sky-400/20 hover:border-sky-400 hover:-translate-y-1'
           : 'border-slate-200/70 shadow-xs'
       } ${spk.highlight && isCenter ? 'ring-2 ring-sky-500/25' : ''}`}
     >
@@ -50,9 +50,10 @@ function ScholarCard({
         {/* Portrait & Role Badge Row */}
         <div className="flex items-start gap-3 mb-2.5">
           <div
-            className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border shadow-2xs shrink-0 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center ring-1 ring-black/5"
+            className="relative w-[60px] h-[60px] sm:w-[72px] sm:h-[72px] rounded-[1.1rem] overflow-hidden border shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center ring-2 ring-sky-400/20"
             style={{
-              backgroundColor: 'var(--bg-surface-subtle)',
+              background:
+                'radial-gradient(circle at 30% 20%, rgba(125, 211, 252, 0.35), transparent 60%), var(--bg-surface-subtle)',
               borderColor: 'var(--border-card)',
             }}
           >
@@ -87,10 +88,10 @@ function ScholarCard({
           <div className="min-w-0 flex-1">
             {spk.badge && (
               <span
-                className={`inline-block text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1 border ${
+                className={`inline-block text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1 border border-transparent text-white shadow-xs ${
                   spk.highlight
-                    ? 'bg-sky-500/15 text-sky-800 border-sky-400/30'
-                    : 'bg-teal-500/15 text-sky-800 border-teal-400/30'
+                    ? 'bg-[var(--brand-primary)]'
+                    : 'bg-teal-600'
                 }`}
               >
                 {spk.badge[lang]}
@@ -140,10 +141,9 @@ function ScholarCard({
       >
         {spk.topic ? (
           <span
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-xl border w-full"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold pl-2.5 pr-2.5 py-1 rounded-r-xl border-l-[3px] border-sky-500 w-full"
             style={{
-              backgroundColor: 'var(--bg-surface-subtle)',
-              borderColor: 'var(--border-subtle)',
+              backgroundColor: 'rgba(14, 165, 233, 0.08)',
               color: 'var(--text-main)',
             }}
           >
@@ -885,11 +885,12 @@ export function Speakers() {
                 <div>
                   <div className="flex items-start gap-4 mb-4">
                     <div
-                      className={`relative w-18 h-18 sm:w-20 sm:h-20 rounded-2xl overflow-hidden border shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center ring-2 ring-black/5 ${
+                      className={`relative w-[72px] h-[72px] sm:w-20 sm:h-20 rounded-[1.15rem] overflow-hidden border shadow-xs shrink-0 group-hover:scale-105 transition-transform duration-300 flex items-center justify-center ring-2 ring-sky-400/20 ${
                         org.photo ? '' : 'p-1'
                       }`}
                       style={{
-                        backgroundColor: 'var(--bg-surface-subtle)',
+                        background:
+                          'radial-gradient(circle at 30% 20%, rgba(125, 211, 252, 0.35), transparent 60%), var(--bg-surface-subtle)',
                         borderColor: 'var(--border-card)',
                       }}
                     >
@@ -903,7 +904,7 @@ export function Speakers() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5 bg-sky-500/15 text-sky-800 border border-sky-400/30">
+                      <span className="inline-block text-xs font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider mb-1.5 bg-[var(--brand-primary)] text-white shadow-2xs">
                         {org.role[lang]}
                       </span>
 
@@ -921,11 +922,11 @@ export function Speakers() {
                   </div>
 
                   <div
-                    className="space-y-2 mb-2 pt-3 border-t"
-                    style={{ borderColor: 'var(--border-subtle)' }}
+                    className="space-y-2 mb-2 px-3 py-2.5 rounded-r-xl border-l-[3px] border-sky-500"
+                    style={{ backgroundColor: 'var(--bg-surface-subtle)' }}
                   >
                     <p
-                      className="text-xs sm:text-sm leading-relaxed"
+                      className="text-xs sm:text-sm leading-relaxed font-medium"
                       style={{ color: 'var(--text-muted)' }}
                     >
                       {org.affiliation[lang]}

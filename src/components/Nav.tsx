@@ -19,6 +19,7 @@ import {
 import { useLanguage } from '@/context/LanguageContext';
 import { displayPhone, phoneHref } from '@/lib/phone';
 import { SITE } from '@/content/site';
+import { EASE_SMOOTH } from './ScrollReveal';
 
 export function Nav() {
   const { lang, setLang, t } = useLanguage();
@@ -96,7 +97,10 @@ export function Nav() {
   ];
 
   return (
-    <header
+    <m.header
+      initial={{ y: -18, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.55, ease: EASE_SMOOTH }}
       className={`portal-header fixed top-0 left-0 right-0 z-50 transition-all duration-500 ease-out ${
         isScrolled
           ? 'pt-2.5 sm:pt-3 px-3 sm:px-6 pointer-events-none'
@@ -347,6 +351,6 @@ export function Nav() {
           </div>
         </div>
       </div>
-    </header>
+    </m.header>
   );
 }

@@ -4,7 +4,6 @@ import React, { useState, useEffect, useRef } from 'react';
 import { m, useScroll, useTransform, useReducedMotion } from 'motion/react';
 import { EASE_SMOOTH } from './ScrollReveal';
 import {
-  Clock,
   MapPin,
   ArrowRight,
   Camera,
@@ -30,7 +29,7 @@ export function Hero({
   onOpenBanner?: () => void;
 }) {
   const { lang, t } = useLanguage();
-  const { onlineVisitors, livePaused } = useLiveTracking();
+  const { onlineVisitors, totalFrames, livePaused } = useLiveTracking();
   const { openFrameModal } = useFrameModal();
 
   const [timeLeft, setTimeLeft] = useState<{
@@ -71,50 +70,244 @@ export function Hero({
   });
   const archY = useTransform(scrollYProgress, [0, 1], [0, 56]);
   const reduceMotion = useReducedMotion();
+  const [heroReady, setHeroReady] = useState(false);
+
+  useEffect(() => {
+    const introActive =
+      typeof document !== 'undefined' && document.documentElement.dataset.intro === 'active';
+    if (!introActive) {
+      setHeroReady(true);
+      return;
+    }
+    const handleExit = () => setHeroReady(true);
+    window.addEventListener('iqra:intro-exit', handleExit, { once: true });
+    const fallback = window.setTimeout(() => setHeroReady(true), 1500);
+    return () => {
+      window.removeEventListener('iqra:intro-exit', handleExit);
+      clearTimeout(fallback);
+    };
+  }, []);
 
   return (
     <section
       ref={heroRef}
       className="mahfil-hero relative pt-20 sm:pt-24 pb-8 md:pt-32 md:pb-16 overflow-hidden bg-islamic-pattern transition-colors duration-500"
     >
+      {/* Subtle Ambient Hero Halo */}
+      {!reduceMotion && (
+        <m.div
+          aria-hidden="true"
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={heroReady ? { opacity: [0.45, 0.72, 0.45], scale: [1, 1.07, 1] } : { opacity: 0, scale: 0.9 }}
+          transition={{
+            opacity: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
+            scale: { duration: 7, repeat: Infinity, ease: 'easeInOut' },
+          }}
+          className="pointer-events-none absolute -top-12 left-1/2 -translate-x-1/2 w-[540px] sm:w-[760px] h-[360px] rounded-full"
+          style={{
+            background:
+              'radial-gradient(ellipse at center, rgba(56, 189, 248, 0.2) 0%, rgba(2, 91, 169, 0.06) 52%, transparent 74%)',
+          }}
+        />
+      )}
+
       <m.div
         aria-hidden="true"
         style={reduceMotion ? undefined : { y: archY, willChange: 'transform' }}
         className="pointer-events-none absolute inset-0"
       >
         <svg className="hero-arch" viewBox="0 0 800 600" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M28 600V310C28 162 245 146 400 12C555 146 772 162 772 310V600" fill="none" stroke="currentColor" strokeWidth="2" vectorEffect="non-scaling-stroke" />
-          <path d="M46 600V313C46 176 256 155 400 35C544 155 754 176 754 313V600" fill="none" stroke="currentColor" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <m.path
+            d="M28 600V310C28 162 245 146 400 12C555 146 772 162 772 310V600"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+            animate={heroReady ? { pathLength: 1, opacity: 1 } : { pathLength: 0, opacity: 0 }}
+            transition={{ duration: 1.35, ease: EASE_SMOOTH }}
+          />
+          <m.path
+            d="M46 600V313C46 176 256 155 400 35C544 155 754 176 754 313V600"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
+            initial={reduceMotion ? false : { pathLength: 0, opacity: 0 }}
+            animate={heroReady ? { pathLength: 1, opacity: 0.7 } : { pathLength: 0, opacity: 0 }}
+            transition={{ duration: 1.5, delay: 0.12, ease: EASE_SMOOTH }}
+          />
         </svg>
       </m.div>
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center mb-8 sm:mb-12">
-          <m.h1
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.04, ease: EASE_SMOOTH }}
-            className="mb-6 grid gap-2 text-center font-serif font-bold text-[var(--text-main)] sm:mb-8"
-          >
-            <span className="text-balance font-sans text-[13px] font-semibold uppercase tracking-wide text-sky-700 sm:text-base">
+          <h1 className="mb-6 grid gap-2 text-center font-serif font-bold text-[var(--text-main)] sm:mb-8">
+            <m.span
+              initial={{ opacity: 0, y: 12 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+              transition={{ duration: 0.5, delay: 0.04, ease: EASE_SMOOTH }}
+              className="text-balance font-sans text-[13px] font-semibold uppercase tracking-wide text-sky-700 sm:text-base"
+            >
               {lang === 'bn' ? 'ইক্বরা ইন্টারন্যাশনাল মাদরাসার উদ্যোগে' : 'Iqra International Madrasah Presents'}
-            </span>
-            <span className="text-2xl font-bold leading-tight sm:text-3xl">
+            </m.span>
+            <m.span
+              initial={{ opacity: 0, y: 14 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+              transition={{ duration: 0.52, delay: 0.11, ease: EASE_SMOOTH }}
+              className="text-2xl font-bold leading-tight sm:text-3xl"
+            >
               {lang === 'bn' ? 'বার্ষিক' : 'Annual'}
-            </span>
-            <span className="text-balance text-[clamp(2.2rem,10.5vw,3.75rem)] sm:text-[clamp(2.25rem,5.4vw,4.25rem)] font-extrabold leading-[1.25] tracking-tight">
+            </m.span>
+            <m.span
+              initial={{ opacity: 0, y: 18, scale: 0.97 }}
+              animate={heroReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 18, scale: 0.97 }}
+              transition={{ duration: 0.58, delay: 0.18, ease: EASE_SMOOTH }}
+              className="text-balance text-[clamp(2.2rem,10.5vw,3.75rem)] sm:text-[clamp(2.25rem,5.4vw,4.25rem)] font-extrabold leading-[1.25] tracking-tight"
+            >
               <span className="italic-serif accent-shimmer hero-event-name">
                 {lang === 'bn' ? 'তাফসীরুল কুরআন মাহফিল' : 'Tafsirul Quran Mahfil'}
               </span>{'\u00a0'}
               <span>{lang === 'bn' ? '২০২৬' : '2026'}</span>
-            </span>
-          </m.h1>
+            </m.span>
+          </h1>
+
+          {/* Highlighted Smart Countdown Card */}
+          <m.div
+            initial={{ opacity: 0, y: 20, scale: 0.98 }}
+            animate={heroReady ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.98 }}
+            transition={{ duration: 0.58, delay: 0.24, ease: EASE_SMOOTH }}
+            role="timer"
+            className="relative mx-auto mb-6 sm:mb-7 max-w-2xl overflow-hidden rounded-3xl sm:rounded-[1.75rem] border border-sky-300/35 p-3.5 sm:p-5 text-white shadow-2xl shadow-sky-950/25"
+            style={{ background: 'linear-gradient(145deg, #012545 0%, #014476 55%, #025ba9 100%)' }}
+          >
+            {/* Top specular hairline & radial corner glows */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-sky-200/70 to-transparent"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-16 -right-10 h-48 w-48 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(56,189,248,0.34) 0%, transparent 70%)' }}
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -left-12 h-44 w-44 rounded-full"
+              style={{ background: 'radial-gradient(circle, rgba(14,165,233,0.22) 0%, transparent 70%)' }}
+            />
+
+            {/* Compact Header Bar (Single-line smart layout on mobile, split bar on sm+) */}
+            <div className="relative flex flex-wrap items-center justify-center sm:justify-between gap-2 border-b border-white/12 pb-2.5 sm:pb-3 mb-3 sm:mb-3.5">
+              <span
+                className={`${
+                  eventState === 'upcoming' || eventState === 'pending' ? 'hidden sm:inline-flex' : 'inline-flex'
+                } items-center gap-2 rounded-full border border-white/15 bg-white/10 px-2.5 py-1 text-[11px] font-bold tracking-wide text-sky-100`}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                {({pending: {bn: 'সময় হিসাব হচ্ছে…', en: 'Loading countdown…'}, upcoming: {bn: 'মাহফিল শুরু হতে বাকি', en: 'Time until the Mahfil'}, live: {bn: 'মাহফিল চলছে', en: 'Event in progress'}, ended: {bn: 'মাহফিল সম্পন্ন', en: 'Event ended'}})[eventState][lang]}
+              </span>
+              <span className="inline-flex items-center gap-2 text-xs sm:text-[13px] font-semibold text-sky-100/95">
+                {(eventState === 'upcoming' || eventState === 'pending') && (
+                  <span className="relative flex sm:hidden h-2 w-2 shrink-0">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                  </span>
+                )}
+                <span>{lang === 'bn' ? '৫ ডিসেম্বর ২০২৬, শনিবার • বাদ যোহর' : 'Saturday, Dec 5, 2026 • After Zohr'}</span>
+              </span>
+            </div>
+
+            {/* Countdown Tiles */}
+            <div className="relative grid grid-cols-4 gap-2 sm:gap-3">
+              {[
+                { label: t.hero.days[lang], val: timeLeft?.days ?? null, accent: false },
+                { label: t.hero.hours[lang], val: timeLeft?.hours ?? null, accent: false },
+                { label: t.hero.minutes[lang], val: timeLeft?.minutes ?? null, accent: false },
+                { label: t.hero.seconds[lang], val: timeLeft?.seconds ?? null, accent: true },
+              ].map((unit, idx) => (
+                <m.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
+                  transition={{ duration: 0.44, delay: 0.3 + idx * 0.05, ease: EASE_SMOOTH }}
+                  className={`relative overflow-hidden rounded-2xl border py-2.5 sm:py-3.5 text-center backdrop-blur-xs ${
+                    unit.accent
+                      ? 'border-cyan-300/40 bg-cyan-400/15 shadow-inner shadow-cyan-300/10'
+                      : 'border-white/15 bg-white/[0.08]'
+                  }`}
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
+                  />
+                  <span
+                    className={`block font-serif text-2xl sm:text-[2.5rem] font-extrabold leading-none tabular-nums ${
+                      unit.accent ? 'text-cyan-200' : 'text-white'
+                    }`}
+                    suppressHydrationWarning
+                  >
+                    {formatNum(unit.val)}
+                  </span>
+                  <span className="mt-1.5 block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-sky-200/90">
+                    {unit.label}
+                  </span>
+                </m.div>
+              ))}
+            </div>
+
+            {/* Smart Footer Bar: Live Metrics (if active) / Venue + 2026 Calendar Button */}
+            <div className="relative mt-3.5 pt-3 border-t border-white/12 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+              {onlineVisitors !== null || totalFrames !== null ? (
+                <a
+                  href="#live"
+                  className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-sky-100/95 hover:text-white transition-colors"
+                >
+                  {onlineVisitors !== null && (
+                    <span className="inline-flex items-center gap-1.5">
+                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                      <span suppressHydrationWarning>
+                        {formatNumber(onlineVisitors, lang)} {lang === 'bn' ? 'জন এখন অনলাইনে' : 'online now'}
+                      </span>
+                    </span>
+                  )}
+                  {onlineVisitors !== null && totalFrames !== null && (
+                    <span aria-hidden="true" className="opacity-40">•</span>
+                  )}
+                  {totalFrames !== null && (
+                    <span suppressHydrationWarning>
+                      {formatNumber(totalFrames, lang)} {lang === 'bn' ? 'টি ফ্রেম তৈরি হয়েছে' : 'frames created'}
+                    </span>
+                  )}
+                </a>
+              ) : (
+                <span className="inline-flex items-center gap-1.5 font-medium text-sky-100/90">
+                  <MapPin className="w-3.5 h-3.5 text-cyan-200 shrink-0" />
+                  <span>{MAHFIL.venue[lang]}</span>
+                </span>
+              )}
+
+              <button
+                type="button"
+                onClick={onOpenCalendar}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/14 hover:bg-white/24 px-3 py-1 font-bold text-white transition-all cursor-pointer active:scale-95"
+              >
+                <CalendarDays className="w-3.5 h-3.5 text-cyan-200" />
+                <span>{t.hero.ctaCalendar[lang]}</span>
+              </button>
+            </div>
+          </m.div>
 
           {/* Action Buttons */}
           <m.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.46, delay: 0.12, ease: EASE_SMOOTH }}
+            initial={{ opacity: 0, y: 14 }}
+            animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+            transition={{ duration: 0.48, delay: 0.28, ease: EASE_SMOOTH }}
             className="mx-auto mb-5 grid w-full max-w-xs gap-2.5 sm:mb-7 sm:flex sm:max-w-none sm:justify-center sm:gap-4"
           >
             {/* Primary Action Button with Specular Glow */}
@@ -151,9 +344,9 @@ export function Hero({
 
           {/* Real-time Status Micro-bar */}
           <m.div
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.48, delay: 0.18, ease: EASE_SMOOTH }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+            transition={{ duration: 0.48, delay: 0.34, ease: EASE_SMOOTH }}
             className="inline-grid max-w-full justify-items-center gap-1.5 rounded-2xl border px-4 py-2 text-xs lg:inline-flex lg:items-center lg:gap-3 lg:rounded-full"
             style={{
               backgroundColor: 'var(--bg-surface-subtle)',
@@ -162,11 +355,15 @@ export function Hero({
             }}
           >
             <span className="hidden items-center gap-1.5 font-medium md:flex">
-              <span className="w-2 h-2 rounded-full bg-[var(--brand-blue-ink)]" />
-              <span className="font-bold" style={{ color: 'var(--text-main)' }}>
-                {formatNumber(onlineVisitors, lang)}
-              </span>{' '}
-              {livePaused ? (lang === 'bn' ? 'লাইভ আপডেট সাময়িকভাবে বন্ধ' : 'Live updates paused') : (lang === 'bn' ? 'এখন অনলাইনে' : 'Online now')}
+              <span className={`w-2 h-2 rounded-full ${livePaused || onlineVisitors === null ? 'bg-amber-500' : 'bg-[var(--brand-blue-ink)]'}`} />
+              {onlineVisitors !== null && (
+                <span className="font-bold" style={{ color: 'var(--text-main)' }}>
+                  {formatNumber(onlineVisitors, lang)}
+                </span>
+              )}{' '}
+              {livePaused || onlineVisitors === null
+                ? (lang === 'bn' ? 'লাইভ আপডেট সাময়িকভাবে বন্ধ' : 'Live updates paused')
+                : (lang === 'bn' ? 'এখন অনলাইনে' : 'Online now')}
             </span>
             <span aria-hidden="true" className="hidden opacity-40 lg:inline">|</span>
             <span className="flex items-center gap-1">
@@ -180,78 +377,14 @@ export function Hero({
           </m.div>
         </div>
 
-        {/* --- 4-Card Hero Showcase Strip (Smooth Snap Carousel on Mobile, 4-Col Grid on Desktop) --- */}
-        <div className="relative mb-8 sm:mb-10">
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-2 lg:grid-cols-4 sm:gap-5 scrollbar-none">
-            {/* Card 1: Live Dynamic Countdown & Add to Calendar */}
+        {/* --- 3-Card Hero Showcase Strip (Smooth Snap Carousel on Mobile, 3-Col Grid on Desktop) --- */}
+        <div className="relative max-w-5xl mx-auto mb-8 sm:mb-10">
+          <div className="flex overflow-x-auto snap-x snap-mandatory gap-3.5 pb-2 -mx-4 px-4 sm:mx-0 sm:px-0 sm:grid sm:grid-cols-3 sm:gap-4 lg:gap-5 scrollbar-none">
+            {/* Card 1: Invited Key Scholars */}
             <m.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.18, ease: EASE_SMOOTH }}
-              className="countdown-card catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="catalis-pill text-xs font-bold text-sky-800">
-                    <Clock className="w-3.5 h-3.5 text-[var(--brand-gold-ink)]" />
-                    {({pending: {bn: 'সময় হিসাব হচ্ছে…', en: 'Loading countdown…'}, upcoming: {bn: 'মাহফিল শুরু বাকি', en: 'Event Countdown'}, live: {bn: 'মাহফিল চলছে', en: 'Event in progress'}, ended: {bn: 'মাহফিল সম্পন্ন', en: 'Event ended'}})[eventState][lang]}
-                  </span>
-                  <span className="w-2 h-2 rounded-full bg-[var(--brand-gold)]" />
-                </div>
-                <p className="text-xs font-medium mb-2.5 text-white">
-                  {lang === 'bn' ? '৫ ডিসেম্বর ২০২৬, শনিবার বাদ যোহর' : 'Saturday, Dec 5, 2026 • After Zohr'}
-                </p>
-                {/* Condensed Numbers Grid */}
-                <div className="grid grid-cols-4 gap-1.5 text-center mb-3">
-                  {[
-                    { label: t.hero.days[lang], val: timeLeft?.days ?? null },
-                    { label: t.hero.hours[lang], val: timeLeft?.hours ?? null },
-                    { label: t.hero.minutes[lang], val: timeLeft?.minutes ?? null },
-                    { label: t.hero.seconds[lang], val: timeLeft?.seconds ?? null },
-                  ].map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="border rounded-lg py-1.5"
-                      style={{
-                        backgroundColor: 'var(--bg-surface-subtle)',
-                        borderColor: 'var(--border-subtle)',
-                      }}
-                    >
-                      <span
-                        className="block font-serif text-base sm:text-lg font-bold leading-none"
-                        style={{ color: 'var(--text-main)' }}
-                        suppressHydrationWarning
-                      >
-                        {formatNum(item.val)}
-                      </span>
-                      <span className="block text-[9px] sm:text-[10px] font-bold uppercase mt-1" style={{ color: 'var(--text-muted)' }}>
-                        {item.label}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-              {/* Open 2026 Calendar Preview */}
-              <button
-                type="button"
-                onClick={onOpenCalendar}
-                className="w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-xl text-xs font-semibold border transition-colors cursor-pointer hover:border-sky-300"
-                style={{
-                  backgroundColor: 'var(--bg-surface-subtle)',
-                  color: 'var(--text-main)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <CalendarDays className="w-3.5 h-3.5 text-sky-600" />
-                <span>{t.hero.ctaCalendar[lang]}</span>
-              </button>
-            </m.div>
-
-            {/* Card 2: Invited Key Scholars */}
-            <m.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.24, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.5, delay: 0.38, ease: EASE_SMOOTH }}
               className="catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>
@@ -319,9 +452,9 @@ export function Hero({
 
             {/* Card 3: Keepsake Photo Frame Studio Teaser */}
             <m.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.3, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.5, delay: 0.48, ease: EASE_SMOOTH }}
               className="catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>
@@ -363,9 +496,9 @@ export function Hero({
 
             {/* Card 4: Location & Venue Map */}
             <m.div
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.46, delay: 0.36, ease: EASE_SMOOTH }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
+              transition={{ duration: 0.5, delay: 0.54, ease: EASE_SMOOTH }}
               className="catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>

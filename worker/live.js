@@ -9,13 +9,17 @@ export class LiveCounters extends DurableObject {
   constructor(ctx, env) {
     super(ctx, env);
     this.sql = ctx.storage.sql;
-    this.sql.exec(`CREATE TABLE IF NOT EXISTS presence (id TEXT PRIMARY KEY, seen INTEGER NOT NULL);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS presence (id TEXT PRIMARY KEY, seen INTEGER NOT NULL, country TEXT NOT NULL DEFAULT 'ZZ');
       CREATE INDEX IF NOT EXISTS expiry ON presence(seen);
       CREATE TABLE IF NOT EXISTS frames (id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS pledges (id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS visitors (id TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS visitor_countries (country TEXT PRIMARY KEY, count INTEGER NOT NULL);
       CREATE TABLE IF NOT EXISTS config (secret BLOB NOT NULL);`);
+    const presenceCols = this.sql.exec("PRAGMA table_info(presence)").toArray();
+    if (!presenceCols.some((col) => col.name === "country")) {
+      this.sql.exec("ALTER TABLE presence ADD COLUMN country TEXT NOT NULL DEFAULT 'ZZ'");
+    }
     this.sql.exec("INSERT INTO config SELECT randomblob(32) WHERE NOT EXISTS (SELECT 1 FROM config)");
     const { secret } = this.sql.exec("SELECT secret FROM config").one();
     this.key = crypto.subtle.importKey("raw", secret, { name: "HMAC", hash: "SHA-256" }, false, ["sign","verify"]);
@@ -42,21 +46,34 @@ export class LiveCounters extends DurableObject {
     if (!data || typeof data.pledge !== "boolean" || !Array.isArray(data.frames) ||
       data.frames.length > 50 || data.frames.some(v => typeof v !== "string" || !uuid.test(v))) return json({error:"invalid event"},400);
     const now = Date.now();
+    const country = request.headers.get("X-Visitor-Country") || "ZZ";
     return this.ctx.storage.transactionSync(() => {
       this.sql.exec("DELETE FROM presence WHERE seen <= ?", now - 90000);
-      this.sql.exec("INSERT OR REPLACE INTO presence VALUES (?,?)",id,now);
+      this.sql.exec("INSERT OR REPLACE INTO presence (id, seen, country) VALUES (?, ?, ?)", id, now, country);
       for (const frame of data.frames) this.sql.exec("INSERT OR IGNORE INTO frames VALUES (?)",frame);
       if (data.pledge) this.sql.exec("INSERT OR IGNORE INTO pledges VALUES (?)",id);
       const inserted = this.sql.exec("INSERT OR IGNORE INTO visitors VALUES (?)", id).rowsWritten;
       if (inserted) {
-        const country = request.headers.get("X-Visitor-Country") || "ZZ";
         this.sql.exec("INSERT INTO visitor_countries VALUES (?,1) ON CONFLICT(country) DO UPDATE SET count=count+1", country);
       }
-      const countries = this.sql.exec("SELECT country,count FROM visitor_countries ORDER BY count DESC,country").toArray();
+      const activeRows = this.sql.exec("SELECT country, count(*) AS active FROM presence GROUP BY country").toArray();
+      const activeMap = new Map(activeRows.map((row) => [row.country, row.active]));
+      const countryRows = this.sql.exec("SELECT country, count FROM visitor_countries ORDER BY count DESC, country").toArray();
+      const countries = countryRows.map((row) => ({
+        country: row.country,
+        count: row.count,
+        active: activeMap.get(row.country) ?? 0,
+      }));
+      const known = new Set(countryRows.map((row) => row.country));
+      for (const row of activeRows) {
+        if (!known.has(row.country)) {
+          countries.push({ country: row.country, count: 0, active: row.active });
+        }
+      }
       const totals = this.sql.exec(`SELECT (SELECT count(*) FROM presence) AS onlineVisitors,
         (SELECT count(*) FROM frames) AS totalFrames, (SELECT count(*) FROM pledges) AS pledgedAttendees,
         EXISTS(SELECT 1 FROM pledges WHERE id=?) AS hasPledged`,id).one();
-      return json({...totals, countries, totalVisitors: countries.reduce((sum, row) => sum + row.count, 0)});
+      return json({...totals, countries, totalVisitors: countryRows.reduce((sum, row) => sum + row.count, 0)});
     });
   }
 }

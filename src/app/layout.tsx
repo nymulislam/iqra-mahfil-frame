@@ -65,6 +65,11 @@ export default function RootLayout({
   return (
     <html lang="bn" data-theme="iqra-blue" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(!sessionStorage.getItem('iqra_intro_seen')&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){var d=document.documentElement;d.dataset.intro='active';window.setTimeout(function(){delete d.dataset.intro;},3000);}}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"

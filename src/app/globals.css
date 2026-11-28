@@ -154,11 +154,27 @@
   overflow: visible;
 }
 
+@keyframes hero-sheen {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
 .accent-shimmer {
   color: var(--brand-blue-ink);
   background-image: var(--primary-gradient);
+  background-size: 200% auto;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  animation: hero-sheen 7s ease-in-out infinite;
+}
+
+.first-visit-curtain {
+  display: none;
+}
+
+html[data-intro="active"] .first-visit-curtain {
+  display: flex;
 }
 
 .mahfil-hero {
@@ -243,6 +259,7 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee { animation: none; }
   .skeleton-shimmer { animation: none; }
+  .accent-shimmer { animation: none; }
 }
 
 @keyframes skeleton-shimmer {
@@ -362,6 +379,133 @@
 ::-webkit-scrollbar-thumb {
   background: var(--border-card);
   border-radius: 4px;
+}
+
+/* Theme-matched animated desktop cursor & mobile touch ripple */
+.iqra-cursor-ring,
+.iqra-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  will-change: transform, opacity;
+  border-radius: 9999px;
+}
+
+.iqra-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgba(2, 91, 169, 0.45);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.12) 0%, rgba(2, 91, 169, 0.03) 70%, transparent 100%);
+  box-shadow: 0 0 18px rgba(14, 165, 233, 0.14);
+  transition: opacity 0.25s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.iqra-cursor-ring[data-mode="interactive"] {
+  border-color: rgba(14, 165, 233, 0.72);
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.2) 0%, rgba(2, 91, 169, 0.07) 72%, transparent 100%);
+  box-shadow: 0 0 24px rgba(14, 165, 233, 0.24);
+}
+
+.iqra-cursor-ring[data-mode="text"] {
+  border-color: rgba(2, 91, 169, 0.24);
+  background: transparent;
+  box-shadow: none;
+}
+
+.iqra-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: linear-gradient(135deg, #025ba9 0%, #38bdf8 100%);
+  box-shadow: 0 0 10px rgba(14, 165, 233, 0.45);
+  transition: opacity 0.2s ease;
+}
+
+.iqra-cursor-dot[data-mode="text"] {
+  opacity: 0.35 !important;
+}
+
+@keyframes iqra-ripple-wave {
+  0% {
+    transform: translate(-50%, -50%) scale(0.35);
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes iqra-ripple-bloom {
+  0% {
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.15);
+    opacity: 0;
+  }
+}
+
+.iqra-ripple-node {
+  position: fixed;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.iqra-ripple-ring,
+.iqra-ripple-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 9999px;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.iqra-ripple-touch .iqra-ripple-ring {
+  width: 34px;
+  height: 34px;
+  border: 1.25px solid rgba(2, 91, 169, 0.32);
+  animation: iqra-ripple-wave 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.iqra-ripple-touch .iqra-ripple-glow {
+  width: 28px;
+  height: 28px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.22) 0%, rgba(2, 91, 169, 0.07) 55%, transparent 74%);
+  animation: iqra-ripple-bloom 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.iqra-ripple-click .iqra-ripple-ring {
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid rgba(14, 165, 233, 0.55);
+  animation: iqra-ripple-wave 0.44s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.iqra-ripple-click .iqra-ripple-glow {
+  width: 34px;
+  height: 34px;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.28) 0%, transparent 72%);
+  animation: iqra-ripple-bloom 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: rgba(14, 165, 233, 0.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iqra-cursor-ring,
+  .iqra-cursor-dot,
+  .iqra-ripple-node {
+    display: none !important;
+  }
 }
 
 ::-webkit-scrollbar-thumb:hover {
