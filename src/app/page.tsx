@@ -67,8 +67,8 @@ export default function HomePage() {
 
       {/* Main Content Sections with Streamlined Storytelling */}
       <main className="flex-1">
-        {/* 1. Grand Hero Header with Real-time Countdown & Spec Ribbon */}
-        <Hero onOpenCalendar={openCalendar} onOpenBanner={openBanner} />
+        {/* 1. Grand Hero Header with Real-time Countdown & Highlights */}
+        <Hero onOpenCalendar={openCalendar} />
 
         {/* Seamless Scrolling Ticker Strip */}
         <Ticker />
@@ -79,10 +79,10 @@ export default function HomePage() {
         {/* 3. Viral Keepsake Frame Studio */}
         <FrameStudio />
 
-        {/* 4. Ultra-Premium Live Community Pulse & GPS Distance Radar */}
+        {/* 4. Live Community Pulse, Country Stats & Next-Year 2027 Date */}
         <LiveTracking />
 
-        {/* 5. Official Mahfil Banner & Poster Dual-Pane Showcase */}
+        {/* 5. Official Mahfil Banner & Poster Showcase */}
         <BannerPreview onOpenLightbox={openBanner} />
 
         {/* 6. Madrasah Departments & Admissions 2027 */}

@@ -5,7 +5,6 @@ import { m, AnimatePresence } from 'motion/react';
 import {
   PhoneCall,
   Camera,
-  BookOpen,
   Users,
   GraduationCap,
   Heart,

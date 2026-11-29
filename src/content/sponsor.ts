@@ -1,6 +1,5 @@
 export interface SponsorInfo {
   name: { bn: string; en: string };
-  badge: { bn: string; en: string };
   desc: { bn: string; en: string };
   director: {
     name: { bn: string; en: string };
@@ -12,7 +11,6 @@ export interface SponsorInfo {
   contacts: {
     mobile1: string;
     mobile2: string;
-    telephone: string;
     email: string;
     address: { bn: string; en: string };
   };
@@ -23,10 +21,6 @@ export const SPONSOR_DATA: SponsorInfo = {
   name: {
     bn: 'আর রহমান ট্রাভেলস',
     en: 'Ar-Rahman Travels',
-  },
-  badge: {
-    bn: 'অফিসিয়াল স্পনসর • হজ্ব ও উমরাহ',
-    en: 'Official Sponsor • Hajj & Umrah',
   },
   desc: {
     bn: 'সঠিকভাবে হজ্ব ও উমরাহ পালনের একটি অত্যন্ত নির্ভরযোগ্য এবং বিশ্বস্ত কাফেলা। অভিজ্ঞ ওলামায়ে কেরামের সার্বিক তত্ত্বাবধানে সুন্নাহসম্মত সেবা।',
@@ -48,7 +42,6 @@ export const SPONSOR_DATA: SponsorInfo = {
   contacts: {
     mobile1: '+8801824803545',
     mobile2: '+8801974803545',
-    telephone: '+880241071363',
     email: 'muftiismailmunshi@gmail.com',
     address: {
       bn: '৭৭/২, শুক্কুর পাগলা লেন, ফকিরাপুল, মতিঝিল, ঢাকা- ১০০০',

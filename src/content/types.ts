@@ -23,23 +23,6 @@ export interface Organizer {
   badge?: { bn: string; en: string };
 }
 
-export interface ScheduleSlot {
-  time: { bn: string; en: string };
-  title: { bn: string; en: string };
-  speaker?: { bn: string; en: string };
-  description?: { bn: string; en: string };
-}
-
-export interface HighlightItem {
-  id: string;
-  badge: { bn: string; en: string };
-  time: { bn: string; en: string };
-  title: { bn: string; en: string };
-  speaker: { bn: string; en: string };
-  desc: { bn: string; en: string };
-  icon: string;
-}
-
 export interface Department {
   id: string;
   name: { bn: string; en: string };

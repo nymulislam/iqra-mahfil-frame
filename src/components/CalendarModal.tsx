@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { OFFICIAL_POSTER } from '@/lib/poster';
+import { OFFICIAL_POSTER, MADRASAH_CALENDAR, ADMISSION_BROCHURE } from '@/lib/poster';
+import { SPONSOR_DATA } from '@/content/sponsor';
 import { m, AnimatePresence } from 'motion/react';
 import {
   X,
@@ -25,8 +26,6 @@ interface ModalProps {
   type: 'calendar' | 'brochure' | 'banner' | 'sponsor';
 }
 
-const BROCHURE_PDF_SRC = '/assets/posters/admission-brouchure.pdf';
-const BROCHURE_PDF_FILENAME = 'iqra-madrasah-admission-brochure-2027.pdf';
 const ZOOM_MIN = 1;
 const ZOOM_MAX = 3;
 const ZOOM_STEP = 0.5;
@@ -96,8 +95,8 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
       : 'Saturday, December 5, 2026 • After Zohr • Balur Math Grounds';
 
   if (type === 'calendar') {
-    imageSrc = '/assets/posters/calendar-2027.jpg';
-    downloadFileName = 'iqra-madrasah-calendar-2026.jpg';
+    imageSrc = MADRASAH_CALENDAR.src;
+    downloadFileName = MADRASAH_CALENDAR.filename;
     title = t.calendar.modalTitle[lang];
     subtitle = t.calendar.modalDesc[lang];
   } else if (type === 'brochure') {
@@ -110,7 +109,7 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
         ? '৮ পৃষ্ঠার সম্পূর্ণ ভর্তি প্রসপেক্টাস (PDF)'
         : 'Complete 8-Page Admission Prospectus (PDF)';
   } else if (type === 'sponsor') {
-    imageSrc = '/assets/sponsor/ar-rahman-card.jpg';
+    imageSrc = SPONSOR_DATA.cardImage;
     downloadFileName = 'ar-rahman-travels-card.jpg';
     title =
       lang === 'bn'
@@ -214,7 +213,7 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
             <div className="flex items-center gap-2 shrink-0">
               {isPdfView && (
                 <a
-                  href={BROCHURE_PDF_SRC}
+                  href={ADMISSION_BROCHURE.src}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-sky-700 hover:bg-sky-50 transition"
@@ -262,7 +261,7 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
                   </div>
                 )}
                 <iframe
-                  src={`${BROCHURE_PDF_SRC}#view=FitH`}
+                  src={`${ADMISSION_BROCHURE.src}#view=FitH`}
                   title={title}
                   onLoad={() => setPdfLoaded(true)}
                   className="w-full h-[68vh] min-h-[440px] rounded-xl border border-slate-200 bg-white shadow-inner"
@@ -291,7 +290,7 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
 
                 <div className="grid grid-cols-1 gap-2.5 w-full">
                   <a
-                    href={BROCHURE_PDF_SRC}
+                    href={ADMISSION_BROCHURE.src}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-xs primary-action text-white shadow-sm active:scale-95 transition"
@@ -300,8 +299,8 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
                     <span>{lang === 'bn' ? 'PDF রিডারে পূর্ণ ৮ পৃষ্ঠা পড়ুন' : 'Open Full 8-Page PDF'}</span>
                   </a>
                   <a
-                    href={BROCHURE_PDF_SRC}
-                    download={BROCHURE_PDF_FILENAME}
+                    href={ADMISSION_BROCHURE.src}
+                    download={ADMISSION_BROCHURE.filename}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-bold text-xs bg-slate-900 text-white active:scale-95 transition"
                   >
                     <Download className="w-4 h-4 text-sky-400" />
@@ -422,8 +421,8 @@ export function CalendarModal({ isOpen, onClose, type }: ModalProps) {
             <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto justify-end">
               {isPdfView ? (
                 <a
-                  href={BROCHURE_PDF_SRC}
-                  download={BROCHURE_PDF_FILENAME}
+                  href={ADMISSION_BROCHURE.src}
+                  download={ADMISSION_BROCHURE.filename}
                   className="inline-flex items-center justify-center gap-1.5 px-4 sm:px-5 py-2 rounded-xl font-bold text-xs sm:text-sm primary-action text-white shadow-sm transition active:scale-95 flex-1 sm:flex-none cursor-pointer"
                 >
                   <Download className="w-4 h-4" />

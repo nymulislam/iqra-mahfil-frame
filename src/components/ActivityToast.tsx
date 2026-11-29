@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState } from 'react';
 import { m, AnimatePresence } from 'motion/react';
-import { X, CheckCircle, Camera, Calendar, UserCheck } from 'lucide-react';
-import { useLiveTracking } from '@/context/LiveTrackingContext';
+import { X, CheckCircle, Camera } from 'lucide-react';
+import { type ActivityEvent, useLiveTracking } from '@/context/LiveTrackingContext';
 import { useLanguage } from '@/context/LanguageContext';
 
 export function ActivityToast() {
@@ -25,24 +25,15 @@ export function ActivityToast() {
 
   if (!latestToast) return null;
 
-  const getActionText = (action: string) => {
+  const getActionText = (action: ActivityEvent['action']) => {
     if (action === 'frame') {
       return lang === 'bn' ? 'ফটো ফ্রেম তৈরি করেছেন' : 'created a photo frame';
     }
-    if (action === 'pledge') {
-      return lang === 'bn' ? 'এই ব্রাউজারে' : 'In this browser';
-    }
-    if (action === 'calendar') {
-      return lang === 'bn' ? 'ক্যালেন্ডার সংগ্রহ করেছেন' : 'downloaded calendar';
-    }
-    return lang === 'bn' ? 'পোর্টালে যুক্ত হয়েছেন' : 'joined the portal';
+    return lang === 'bn' ? 'এই ব্রাউজারে' : 'In this browser';
   };
 
-  const getIcon = (action: string) => {
-    if (action === 'frame') return Camera;
-    if (action === 'pledge') return CheckCircle;
-    if (action === 'calendar') return Calendar;
-    return UserCheck;
+  const getIcon = (action: ActivityEvent['action']) => {
+    return action === 'frame' ? Camera : CheckCircle;
   };
 
   const IconComp = getIcon(latestToast.action);

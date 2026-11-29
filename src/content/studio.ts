@@ -28,8 +28,6 @@ const ENGLISH: Record<string, string> = {
   "বন্ধ করুন": "Close",
   "সাইটে ফিরুন": "Return to site",
   "টেনে সরান · দুই আঙুলে জুম করুন": "Drag to move · Pinch to zoom",
-  "🔷 ফ্রেম ১ (রয়েল ব্লু)": "🔷 Frame 1 (Royal Blue)",
-  "💠 ফ্রেম ২ (পোস্টার থিম)": "💠 Frame 2 (Poster theme)",
   "ফ্রেম ১ (দেশে)": "Frame 1 (Local)",
   "ফ্রেম ২ (প্রবাসী)": "Frame 2 (Abroad)",
   "স্বাভাবিক আকারে ফিরতে ট্যাপ করুন": "Tap to reset zoom",

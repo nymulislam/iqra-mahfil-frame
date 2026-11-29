@@ -4,12 +4,10 @@ import React, { useState, useRef, useEffect, useCallback, useMemo } from 'react'
 import confetti from 'canvas-confetti';
 import { useFrameModal } from '@/context/FrameModalContext';
 import { useLiveTracking } from '@/context/LiveTrackingContext';
-import { MAHFIL } from '@/content/mahfil';
 import { displayPhone, phoneHref } from '@/lib/phone';
 import { usePhoneCopy } from '@/lib/usePhoneCopy';
 import { useLanguage } from '@/context/LanguageContext';
 import { studioText } from '@/content/studio';
-import { formatNumber } from '@/lib/numbers';
 import { SITE } from '@/content/site';
 import { SmartImage } from '../SmartImage';
 import {
@@ -90,7 +88,6 @@ export function MobileAppStudio() {
   const [toastText, setToastText] = useState<string | null>(null);
   const [showTip, setShowTip] = useState<boolean>(false);
   const [isZoomOn, setIsZoomOn] = useState<boolean>(false);
-  const [countdownText, setCountdownText] = useState<string>('…');
 
   // Load Saved Name / Designation
   useEffect(() => {
@@ -110,31 +107,6 @@ export function MobileAppStudio() {
       setToastText((curr) => (curr === msg ? null : curr));
     }, 2400);
   }, []);
-
-  // Event times use Bangladesh time regardless of the visitor's timezone.
-  useEffect(() => {
-    const target = new Date(MAHFIL.dateISO).getTime();
-    const updateCountdown = () => {
-      const now = Date.now();
-      const diff = target - now;
-      if (diff <= 0) {
-        setCountdownText(now < new Date(MAHFIL.endDateISO).getTime() ? (lang === 'bn' ? 'মাহফিল চলছে' : 'Event in progress') : (lang === 'bn' ? 'মাহফিল সম্পন্ন' : 'Event ended'));
-        return;
-      }
-      const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
-      if (days > 1) {
-        setCountdownText(lang === 'bn' ? `${formatNumber(days, lang)} দিন বাকি` : `${formatNumber(days, lang)} days remaining`);
-      } else if (days === 1) {
-        setCountdownText(lang === 'bn' ? '২৪ ঘণ্টার মধ্যে মাহফিল' : 'Event within 24 hours');
-      } else {
-        setCountdownText(lang === 'bn' ? 'আজ বাদ যোহর' : 'Today after Zohr');
-      }
-    };
-
-    updateCountdown();
-    const interval = setInterval(updateCountdown, 60000);
-    return () => clearInterval(interval);
-  }, [lang]);
 
   // Background floating stars loop
   useEffect(() => {
@@ -1302,7 +1274,7 @@ export function MobileAppStudio() {
                 </button>
                 <a
                   className="fbk"
-                  href={`https://wa.me/${MAHFIL.helplinePhone.replace(/\D/g, '').replace(/^0/, '880')}`}
+                  href={`https://wa.me/${SITE.phones[1].replace(/\D/g, '').replace(/^0/, '880')}`}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -1314,7 +1286,7 @@ export function MobileAppStudio() {
               </div>
             </div>
             <div className="dx">
-              <a href={phoneHref(MAHFIL.helplinePhone)} className="btn" onClick={() => setDialogState('none')}>
+              <a href={phoneHref(SITE.phones[1])} className="btn" onClick={() => setDialogState('none')}>
                 <svg className="ic">
                   <use href="#i-ph" />
                 </svg>{text("কল করুন")}</a>

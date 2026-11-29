@@ -1,14 +1,10 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback, useRef } from 'react';
-import { calculateDistanceKm } from '@/lib/geo';
-import { useLanguage } from './LanguageContext';
 
 export interface ActivityEvent {
   id: string;
-  name: string;
-  location: string;
-  action: 'frame' | 'pledge' | 'calendar' | 'visit';
+  action: 'frame' | 'pledge';
   time: number; // timestamp
 }
 
@@ -22,36 +18,21 @@ interface LiveTrackingContextType {
   totalFrames: number | null;
   pledgedAttendees: number | null;
   hasPledged: boolean;
-  userDistance: number | null;
-  isLocating: boolean;
-  locationError: string | null;
   latestToast: ActivityEvent | null;
-  recordPledge: (name?: string) => void;
+  recordPledge: () => void;
   recordFrameCreated: () => void;
-  trackUserDistance: () => void;
   dismissToast: () => void;
 }
 
 const LiveTrackingContext = createContext<LiveTrackingContextType | undefined>(undefined);
 
 export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
-  const { lang } = useLanguage();
   const [totals, setTotals] = useState<{totalVisitors: number; countries: CountryCount[]; onlineVisitors: number; totalFrames: number; pledgedAttendees: number} | null>(null);
   const [livePaused, setLivePaused] = useState(false);
   const [hasPledged, setHasPledged] = useState(false);
   const pledgeRef = useRef(false);
   const pendingFrames = useRef(new Set<string>());
   const refresh = useRef(() => {});
-  const [userDistance, setUserDistance] = useState<number | null>(null);
-  const [isLocating, setIsLocating] = useState<boolean>(false);
-  const [locationErrorCode, setLocationErrorCode] = useState<'unsupported' | 'denied' | 'timeout' | 'unavailable' | null>(null);
-  const locationMessages = {
-    unsupported: { bn: 'আপনার ব্রাউজার লোকেশন সমর্থন করে না।', en: 'Your browser does not support location.' },
-    denied: { bn: 'অনুগ্রহ করে ব্রাউজারে লোকেশন পারমিশন দিন।', en: 'Allow location access in your browser.' },
-    timeout: { bn: 'লোকেশন পেতে সময় শেষ হয়েছে। আবার চেষ্টা করুন।', en: 'Location request timed out. Please try again.' },
-    unavailable: { bn: 'দূরত্ব পরিমাপ করা সম্ভব হয়নি। আবার চেষ্টা করুন।', en: 'Location is unavailable. Please try again.' },
-  };
-  const locationError = locationErrorCode ? locationMessages[locationErrorCode][lang] : null;
 
   const [latestToast, setLatestToast] = useState<ActivityEvent | null>(null);
 
@@ -69,9 +50,6 @@ export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
     try {
       pledgeRef.current = localStorage.getItem('iqra_has_pledged') === 'true';
       setHasPledged(pledgeRef.current);
-      localStorage.removeItem('iqra_user_distance');
-      const saved = localStorage.getItem('iqra_user_distance_v2');
-      if (saved && Number.isFinite(Number(saved)) && Number(saved) >= 0) setUserDistance(Number(saved));
     } catch { /* Storage is optional. */ }
 
     const sync = async () => {
@@ -138,7 +116,7 @@ export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
     setHasPledged(true);
     try { localStorage.setItem('iqra_has_pledged','true'); } catch { /* Storage is optional. */ }
     refresh.current();
-    setLatestToast({id:String(Date.now()),name:'',location:'',action:'pledge',time:Date.now()});
+    setLatestToast({id:String(Date.now()),action:'pledge',time:Date.now()});
   }, []);
 
   const recordFrameCreated = useCallback(() => {
@@ -146,42 +124,6 @@ export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
     pendingFrames.current.add(id);
     try { localStorage.setItem('iqra_pending_frame:' + id,'1'); } catch { /* Keep it in memory. */ }
     refresh.current();
-  }, []);
-
-  const trackUserDistance = useCallback(() => {
-    if (!navigator.geolocation) {
-      setLocationErrorCode('unsupported');
-      return;
-    }
-
-    setUserDistance(null);
-    setIsLocating(true);
-    setLocationErrorCode(null);
-
-    navigator.geolocation.getCurrentPosition(
-      (position) => {
-        const { latitude, longitude } = position.coords;
-        const dist = calculateDistanceKm(latitude, longitude);
-        setUserDistance(dist);
-        setIsLocating(false);
-        try {
-          localStorage.setItem('iqra_user_distance_v2', String(dist));
-        } catch {
-          // ignore
-        }
-      },
-      (err) => {
-        setIsLocating(false);
-        if (err.code === err.PERMISSION_DENIED) {
-          setLocationErrorCode('denied');
-        } else if (err.code === err.TIMEOUT) {
-          setLocationErrorCode('timeout');
-        } else {
-          setLocationErrorCode('unavailable');
-        }
-      },
-      { timeout: 10000, maximumAge: 0, enableHighAccuracy: true }
-    );
   }, []);
 
   const dismissToast = useCallback(() => {
@@ -198,13 +140,9 @@ export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
         totalFrames: totals?.totalFrames ?? null,
         pledgedAttendees: totals?.pledgedAttendees ?? null,
         hasPledged,
-        userDistance,
-        isLocating,
-        locationError,
         latestToast,
         recordPledge,
         recordFrameCreated,
-        trackUserDistance,
         dismissToast,
       }}
     >

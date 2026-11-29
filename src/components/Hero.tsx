@@ -24,7 +24,6 @@ export function Hero({
   onOpenCalendar,
 }: {
   onOpenCalendar?: () => void;
-  onOpenBanner?: () => void;
 }) {
   const { lang, t } = useLanguage();
   const { onlineVisitors, totalFrames, livePaused } = useLiveTracking();

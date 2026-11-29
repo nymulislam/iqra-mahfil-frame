@@ -8,6 +8,16 @@ export const OFFICIAL_POSTER = {
   height: 1600,
 };
 
+export const MADRASAH_CALENDAR = {
+  src: '/assets/posters/calendar-2027.jpg',
+  filename: 'iqra-madrasah-calendar-2026.jpg',
+};
+
+export const ADMISSION_BROCHURE = {
+  src: '/assets/posters/admission-brouchure.pdf',
+  filename: 'iqra-madrasah-admission-brochure-2027.pdf',
+};
+
 export async function sharePoster(lang: Language): Promise<'shared' | 'copied'> {
   const response = await fetch(OFFICIAL_POSTER.src);
   if (!response.ok) throw new Error('Poster unavailable');

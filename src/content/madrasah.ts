@@ -1,18 +1,6 @@
 import { Department, Facility } from './types';
 
 export const MADRASAH_INFO = {
-  title: {
-    bn: 'ইক্বরা ইন্টারন্যাশনাল মাদরাসা',
-    en: 'Iqra International Madrasah',
-  },
-  slogan: {
-    bn: 'পড় তোমার প্রভুর নামে, যিনি তোমায় সৃষ্টি করেছেন',
-    en: 'Read in the name of your Lord who created',
-  },
-  admissionSession: {
-    bn: 'ভর্তি চলছে • শিক্ষাবর্ষ ২০২৭',
-    en: 'Admissions Open • Academic Session 2027',
-  },
   departments: [
     {
       id: 'school',
@@ -142,7 +130,7 @@ export const MADRASAH_INFO = {
       },
       subtitle: {
         bn: 'কম্পিউটার প্রশিক্ষণসহ তথ্যপ্রযুক্তি ও ব্যবহারিক দক্ষতা উন্নয়ন',
-        en: 'Computer literacy, IT traning, and practical life skills',
+        en: 'Computer literacy, IT training, and practical life skills',
       },
       features: {
        bn: [
@@ -185,7 +173,7 @@ export const MADRASAH_INFO = {
       icon: 'Zap',
     },
     {
-      title: { bn: 'স্বাস্থ্যসম্মত ও পুষ্টিকর খাবার', en: 'Hygienic & Nutrition Mearls' },
+      title: { bn: 'স্বাস্থ্যসম্মত ও পুষ্টিকর খাবার', en: 'Hygienic & Nutritious Meals' },
       desc: {
          bn: 'নিজস্ব তত্ত্বাবধানে পরিচ্ছন্ন পরিবেশে প্রস্তুতকৃত সুষম খাবার এবং নিয়মিত স্বাস্থ্য পরীক্ষার ব্যবস্থা।',
         en: 'Fresh, balanced meals prepared hygienically under supervision, with routine health checkups.',
