@@ -21,7 +21,7 @@ export const I18N = {
     daysLeft: { bn: 'দিন বাকি', en: 'Days Remaining' },
     ctaFrame: { bn: 'ফ্রেম তৈরি করুন', en: 'Create Photo Frame' },
     ctaDetails: { bn: 'মাহফিলের বিস্তারিত', en: 'Event Details' },
-    ctaCalendar: { bn: 'মাদরাসা ক্যালেন্ডার ২০২৬', en: '2026 Calendar' },
+    ctaCalendar: { bn: 'ক্যালেন্ডার ২০২৬', en: '2026 Calendar' },
     slogan: { bn: 'আমি আসছি — আপনিও আসছেন তো?', en: 'I am attending — will you join us?' },
   },
   mahfil: {
@@ -39,19 +39,19 @@ export const I18N = {
     scheduleTitle: { bn: 'মাহফিলের সময়সূচি', en: 'Sessions Schedule' },
   },
   speakers: {
-    sectionTag: { bn: 'আমন্ত্রিত ওলামায়ে কেরাম', en: 'Distinguished Scholars' },
-    sectionTitle: { bn: 'সম্মানিত আলোচক ও মেহমানবৃন্দ', en: 'Keynote Speakers & Guests' },
+    sectionTag: { bn: 'আমন্ত্রিত মেহমানবৃন্দ', en: 'Invited Scholars' },
+    sectionTitle: { bn: 'সম্মানিত আলোচক ও ওলামায়ে কেরাম', en: 'Scholars & Speakers' },
     sectionDesc: {
-       bn: 'দেশবরেণ্য মুফাসসিরে কুরআন ও প্রখ্যাত ওলামায়ে কেরামের সারগর্ভ আলোচনা',
-      en: 'Inspiring discourses by eminent Islamic scholars and renowned Quranic mentors',
+      bn: 'তাফসীর, ক্বিরাত ও দ্বীনি আলোচনায় যাঁরা অংশ নিচ্ছেন।',
+      en: 'Scholars and reciters joining this year’s Tafsirul Quran Mahfil.',
     },
   },
   studio: {
-    sectionTag: { bn: 'ফটো ফ্রেম স্টুডিও', en: 'Photo Frame Studio' },
-    sectionTitle: { bn: 'মাহফিলের ফটো ফ্রেম তৈরি করুন', en: 'Create Your Mahfil Frame' },
+    sectionTag: { bn: 'ফটো ফ্রেম', en: 'Photo Frame' },
+    sectionTitle: { bn: 'আপনার নিজের মাহফিল ফ্রেম', en: 'Your Mahfil Photo Frame' },
     sectionDesc: {
-       bn: 'আপনার ছবি ও নাম যুক্ত করে আকর্ষণীয় ফ্রেম তৈরি করুন এবং প্রিয়জনদের দাওয়াত দিন',
-      en: 'Personalize your high-resolution photo frame and share it to invite friends and family',
+      bn: 'ছবি ও নাম বসিয়ে ফ্রেমটি নামিয়ে নিন, পরিচিতদের দাওয়াত দিন।',
+      en: 'Add your photo and name, save the image, and share the invitation.',
     },
     frame1Name: { bn: 'ফ্রেম ১ (দেশে)', en: 'Frame 1 (Local)' },
     frame2Name: { bn: 'ফ্রেম ২ (প্রবাসী)', en: 'Frame 2 (Abroad)' },
@@ -73,13 +73,13 @@ export const I18N = {
     saveSheet: { bn: 'সম্পন্ন', en: 'Done' },
   },
   madrasah: {
-    sectionTag: { bn: 'শিক্ষা মিশন', en: 'Educational Mission' },
+    sectionTag: { bn: 'আয়োজক প্রতিষ্ঠান', en: 'Host Institution' },
     sectionTitle: { bn: 'ইক্বরা ইন্টারন্যাশনাল মাদরাসা', en: 'Iqra International Madrasah' },
     sectionDesc: {
       bn: 'শারয়ী ও জেনারেল শিক্ষার সমন্বয়ে যুগোপযোগী শিক্ষা মিশন',
       en: 'A modern educational mission blending Islamic Shariah and general studies.',
     },
-    admissionBadge: {  bn: 'ভর্তি চলছে • শিক্ষাবর্ষ ২০২৭', en: 'Admissions Open • Academic Session 2027' },
+    admissionBadge: { bn: 'শিক্ষাবর্ষ ২০২৭ · ভর্তি চলছে', en: 'Admissions Open · 2027' },
     departmentsTitle: { bn: 'বিভাগসমূহ ও পাঠ্যক্রম', en: 'Departments & Curricula' },
     facilitiesTitle: { bn: 'ক্যাম্পাসের বিশেষ সুযোগ-সুবিধা', en: 'Campus Facilities' },
     applyCall: { bn: 'ভর্তির তথ্যের জন্য সরাসরি কল করুন', en: 'Call for Admission Enquiries' },

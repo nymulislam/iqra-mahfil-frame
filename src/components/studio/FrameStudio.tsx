@@ -13,8 +13,6 @@ import {
   Check,
   X,
   User,
-  ShieldCheck,
-  Layers,
   Loader2,
 } from 'lucide-react';
 import confetti from 'canvas-confetti';
@@ -343,9 +341,9 @@ export function FrameStudio() {
   return (
     <section
       id="frame"
-      className="relative py-16 md:py-24 overflow-hidden border-b transition-colors duration-500"
+      className="relative py-12 sm:py-16 md:py-20 overflow-hidden border-b transition-colors duration-500"
       style={{
-        backgroundColor: 'var(--bg-page)',
+        background: 'linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%)',
         borderColor: 'var(--border-subtle)',
       }}
     >
@@ -358,39 +356,45 @@ export function FrameStudio() {
         className="hidden"
       />
 
-      <div role="status" className="text-center text-sm px-4">
-        {isReadingPhoto ? (lang === 'bn' ? 'ছবি খোলা হচ্ছে…' : 'Opening photo…')
-          : templateStatus[frameIndex] === 'loading' ? (lang === 'bn' ? 'ফ্রেম লোড হচ্ছে…' : 'Loading frame…') : ''}
-        {templateStatus[frameIndex] === 'error' && <button type="button" onClick={retryTemplates}>
-          {lang === 'bn' ? 'ফ্রেম লোড হয়নি। আবার চেষ্টা করুন' : 'Frame failed to load. Retry'}
-        </button>}
+      <div
+        role="status"
+        className={
+          templateStatus[frameIndex] === 'error'
+            ? 'mb-4 flex justify-center px-4'
+            : 'sr-only'
+        }
+      >
+        {templateStatus[frameIndex] === 'error' ? (
+          <button
+            type="button"
+            onClick={retryTemplates}
+            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-sky-50 text-sky-800 border border-sky-200 cursor-pointer hover:bg-sky-100 transition"
+          >
+            {lang === 'bn' ? 'ফ্রেম লোড হয়নি। আবার চেষ্টা করুন' : 'Frame failed to load. Retry'}
+          </button>
+        ) : isReadingPhoto ? (
+          lang === 'bn' ? 'ছবি খোলা হচ্ছে…' : 'Opening photo…'
+        ) : templateStatus[frameIndex] === 'loading' ? (
+          lang === 'bn' ? 'ফ্রেম লোড হচ্ছে…' : 'Loading frame…'
+        ) : (
+          ''
+        )}
       </div>
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <ScrollReveal y={14}>
-          <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-7 sm:mb-9">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+              {t.studio.sectionTag[lang]}
+            </p>
             <h2
-              className="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.25] sm:leading-[1.2] mb-3 overflow-visible"
+              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2.5"
               style={{ color: 'var(--text-main)' }}
             >
-              {lang === 'bn' ? (
-                <>
-                  আপনার ছবি দিয়ে তৈরি করুন{' '}
-                  <span className="italic-serif accent-shimmer block sm:inline-block font-bold pr-4">
-                    মাহফিল ফটো ফ্রেম
-                  </span>
-                </>
-              ) : (
-                <>
-                  Personalize & Generate Your{' '}
-                  <span className="italic-serif accent-shimmer block sm:inline-block font-bold pr-4">
-                    Official Mahfil Frame
-                  </span>
-                </>
-              )}
+              {t.studio.sectionTitle[lang]}
             </h2>
             <p
-              className="text-xs sm:text-sm max-w-xl mx-auto leading-relaxed"
+              className="text-xs sm:text-sm max-w-lg mx-auto leading-relaxed"
               style={{ color: 'var(--text-muted)' }}
             >
               {t.studio.sectionDesc[lang]}
@@ -460,22 +464,12 @@ export function FrameStudio() {
               </div>
             </div>
 
-            {/* Feature Value Pills */}
-            <div className="flex items-center justify-center gap-2 pt-4 pb-3.5 text-xs font-bold text-slate-600">
-              <span className="flex items-center gap-1 text-sky-800">
-                <ShieldCheck className="w-3.5 h-3.5 text-sky-600" />
-                {lang === 'bn' ? 'আল্ট্রা-এইচডি' : 'Ultra HD'}
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="flex items-center gap-1 text-sky-800">
-                <Layers className="w-3.5 h-3.5 text-sky-600" />
-                {lang === 'bn' ? 'পিঞ্চ ও জুম' : 'Pinch & Zoom'}
-              </span>
-              <span className="text-slate-300">•</span>
-              <span className="text-sky-700 font-extrabold">
-                {lang === 'bn' ? '১০০% ফ্রি' : '100% Free'}
-              </span>
-            </div>
+            {/* Natural Helper Note */}
+            <p className="pt-3.5 pb-3 text-center text-xs" style={{ color: 'var(--text-muted)' }}>
+              {lang === 'bn'
+                ? 'ছবি বসিয়ে নাম ও পরিচয় লিখলেই ডাউনলোড করতে পারবেন।'
+                : 'Add your photo and name to download right away.'}
+            </p>
 
             {/* Big Prominent App-Style CTA Button */}
             <button
@@ -488,8 +482,7 @@ export function FrameStudio() {
               }}
             >
               <Camera className="w-4 h-4 text-sky-100" />
-              <span>{lang === 'bn' ? 'ছবি দিয়ে ফ্রেম তৈরি করুন' : 'Create Custom Frame'}</span>
-              <Sparkles className="w-3.5 h-3.5 text-sky-200" />
+              <span>{lang === 'bn' ? 'ছবি দিয়ে ফ্রেম তৈরি করুন' : 'Add Your Photo'}</span>
             </button>
           </div>
         </div>

@@ -7,10 +7,8 @@ import {
   MapPin,
   ArrowRight,
   Camera,
-  BookOpen,
   CalendarDays,
   Users,
-  Compass,
   ExternalLink,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
@@ -91,6 +89,7 @@ export function Hero({
   return (
     <section
       ref={heroRef}
+      id="hero"
       className="mahfil-hero relative pt-20 sm:pt-24 pb-8 md:pt-32 md:pb-16 overflow-hidden bg-islamic-pattern transition-colors duration-500"
     >
       {/* Subtle Ambient Hero Halo */}
@@ -261,12 +260,19 @@ export function Hero({
               ))}
             </div>
 
-            {/* Smart Footer Bar: Live Metrics (if active) / Venue + 2026 Calendar Button */}
-            <div className="relative mt-3.5 pt-3 border-t border-white/12 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+            {/* Smart Footer Bar: Mobile shows concise area address; sm+ shows Live Metrics / Venue + 2026 Calendar Button */}
+            <div className="relative mt-3.5 pt-3 border-t border-white/12 flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+              {/* Mobile (< sm): Show concise area address inside Countdown Card */}
+              <span className="inline-flex sm:hidden items-center gap-1.5 font-medium text-sky-100/95 min-w-0">
+                <MapPin className="w-3.5 h-3.5 text-cyan-200 shrink-0" />
+                <span className="truncate">{SITE.location[lang]}</span>
+              </span>
+
+              {/* Desktop / Tablet (sm+): Preserve Live Metrics or Venue */}
               {onlineVisitors !== null || totalFrames !== null ? (
                 <a
                   href="#live"
-                  className="inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-sky-100/95 hover:text-white transition-colors"
+                  className="hidden sm:inline-flex flex-wrap items-center gap-x-2 gap-y-0.5 font-semibold text-sky-100/95 hover:text-white transition-colors"
                 >
                   {onlineVisitors !== null && (
                     <span className="inline-flex items-center gap-1.5">
@@ -286,7 +292,7 @@ export function Hero({
                   )}
                 </a>
               ) : (
-                <span className="inline-flex items-center gap-1.5 font-medium text-sky-100/90">
+                <span className="hidden sm:inline-flex items-center gap-1.5 font-medium text-sky-100/90">
                   <MapPin className="w-3.5 h-3.5 text-cyan-200 shrink-0" />
                   <span>{MAHFIL.venue[lang]}</span>
                 </span>
@@ -295,7 +301,7 @@ export function Hero({
               <button
                 type="button"
                 onClick={onOpenCalendar}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/14 hover:bg-white/24 px-3 py-1 font-bold text-white transition-all cursor-pointer active:scale-95"
+                className="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/14 hover:bg-white/24 px-3 py-1 font-bold text-white transition-all cursor-pointer active:scale-95"
               >
                 <CalendarDays className="w-3.5 h-3.5 text-cyan-200" />
                 <span>{t.hero.ctaCalendar[lang]}</span>
@@ -329,7 +335,7 @@ export function Hero({
 
             {/* Secondary Action Button */}
             <a
-              href="#mahfil"
+              href="#speakers"
               className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full text-sm font-semibold border shadow-2xs hover:shadow-md hover:-translate-y-0.5 active:scale-95 transition-all duration-200"
               style={{
                 backgroundColor: 'var(--bg-surface)',
@@ -337,17 +343,17 @@ export function Hero({
                 borderColor: 'var(--border-subtle)',
               }}
             >
-              <BookOpen className="w-4 h-4 text-sky-600" />
-              <span>{t.hero.ctaDetails[lang]}</span>
+              <Users className="w-4 h-4 text-sky-600" />
+              <span>{lang === 'bn' ? 'আমন্ত্রিত আলোচকবৃন্দ' : 'Meet the Scholars'}</span>
             </a>
           </m.div>
 
-          {/* Real-time Status Micro-bar */}
+          {/* Real-time Status Micro-bar (sm+ only; mobile shows concise location inside Countdown Card) */}
           <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={heroReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
             transition={{ duration: 0.48, delay: 0.34, ease: EASE_SMOOTH }}
-            className="inline-grid max-w-full justify-items-center gap-1.5 rounded-2xl border px-4 py-2 text-xs lg:inline-flex lg:items-center lg:gap-3 lg:rounded-full"
+            className="hidden sm:inline-grid max-w-full justify-items-center gap-1.5 rounded-2xl border px-4 py-2 text-xs lg:inline-flex lg:items-center lg:gap-3 lg:rounded-full"
             style={{
               backgroundColor: 'var(--bg-surface-subtle)',
               borderColor: 'var(--border-subtle)',
@@ -388,13 +394,13 @@ export function Hero({
               className="catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="catalis-pill text-xs font-bold text-sky-800">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800">
                     <Users className="w-3.5 h-3.5 text-sky-600" />
-                    {lang === 'bn' ? 'আমন্ত্রিত আলোচক' : 'Key Scholars'}
+                    <span>{lang === 'bn' ? 'আমন্ত্রিত আলোচক' : 'Invited Scholars'}</span>
                   </span>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full border bg-[var(--surface-sky)] text-[var(--brand-blue-ink)] border-sky-300/40">
-                    {lang === 'bn' ? '১০ জন মেহমান' : '10 Scholars'}
+                  <span className="text-xs font-semibold text-slate-500">
+                    {lang === 'bn' ? '১০ জন' : '10 guests'}
                   </span>
                 </div>
                 {/* Stacked Scholar Avatars */}
@@ -458,13 +464,13 @@ export function Hero({
               className="catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="catalis-pill text-xs font-bold text-sky-800">
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800">
                     <Camera className="w-3.5 h-3.5 text-sky-600" />
-                    {lang === 'bn' ? 'ফটো ফ্রেম স্টুডিও' : 'Frame Studio'}
+                    <span>{lang === 'bn' ? 'ফটো ফ্রেম' : 'Photo Frame'}</span>
                   </span>
-                  <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-800 border border-sky-300/40">
-                    {lang === 'bn' ? '২টি ডিজাইন' : '2 Designs'}
+                  <span className="text-xs font-semibold text-slate-500">
+                    {lang === 'bn' ? '২টি ফ্রেম' : '2 styles'}
                   </span>
                 </div>
                 <h4 className="text-xs sm:text-sm font-bold mb-1" style={{ color: 'var(--text-main)' }}>
@@ -473,7 +479,7 @@ export function Hero({
                 <p className="text-xs leading-relaxed mb-2" style={{ color: 'var(--text-muted)' }}>
                   {lang === 'bn'
                     ? 'সহজেই নিজের নাম ও ছবি দিয়ে ফ্রেম বানিয়ে ফেসবুকে শেয়ার করুন।'
-                    : 'Design custom social media keepsake frames in high definition.'}
+                    : 'Add your photo and name to share the invitation.'}
                 </p>
               </div>
               <a
@@ -490,7 +496,7 @@ export function Hero({
                 }}
               >
                 <Camera className="w-3.5 h-3.5 text-sky-100" />
-                <span>{lang === 'bn' ? 'ফ্রেম তৈরি করুন →' : 'Build Frame →'}</span>
+                <span>{lang === 'bn' ? 'ফ্রেম তৈরি করুন →' : 'Create Frame →'}</span>
               </a>
             </m.div>
 
@@ -502,12 +508,14 @@ export function Hero({
               className="catalis-card p-4 sm:p-5 flex flex-col justify-between w-[84vw] max-w-[295px] shrink-0 snap-center sm:w-auto sm:max-w-none sm:shrink"
             >
               <div>
-                <div className="flex items-center justify-between mb-2.5">
-                  <span className="catalis-pill text-xs font-bold text-[var(--brand-blue-ink)]">
-                    <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue-ink)]" />
-                    {lang === 'bn' ? 'মাহফিলের স্থান' : 'Venue'}
+                <div className="flex items-center justify-between mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800">
+                    <MapPin className="w-3.5 h-3.5 text-sky-600" />
+                    <span>{lang === 'bn' ? 'মাহফিলের স্থান' : 'Venue'}</span>
                   </span>
-                  <Compass className="w-3.5 h-3.5 text-[var(--brand-blue-ink)] opacity-60" />
+                  <span className="text-xs font-semibold text-slate-500">
+                    {lang === 'bn' ? 'ফরিদগঞ্জ' : 'Faridganj'}
+                  </span>
                 </div>
                 <h4 className="text-xs sm:text-sm font-bold mb-1 line-clamp-1" style={{ color: 'var(--text-main)' }}>
                   {MAHFIL.venue[lang]}

@@ -245,11 +245,14 @@ html[data-intro="active"] .first-visit-curtain {
   width: max-content;
   white-space: nowrap;
   will-change: transform;
-  animation: marquee 48s linear infinite;
+  backface-visibility: hidden;
+  transform: translate3d(0, 0, 0);
+  animation: marquee 96s linear infinite;
 }
 
-.animate-marquee:hover {
-  animation-play-state: paused;
+.ticker-track-mask {
+  -webkit-mask-image: linear-gradient(to right, transparent 0px, black 28px, black calc(100% - 28px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0px, black 28px, black calc(100% - 28px), transparent 100%);
 }
 
 .catalis-card.countdown-card {

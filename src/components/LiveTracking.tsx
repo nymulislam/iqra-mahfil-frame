@@ -6,11 +6,8 @@ import {
   Camera,
   CheckCircle,
   MapPin,
-  Compass,
-  Navigation,
-  ExternalLink,
-  Activity,
   Calendar,
+  ExternalLink,
   Radio,
   Globe,
 } from 'lucide-react';
@@ -21,6 +18,7 @@ import { AnimatedNumber } from './AnimatedNumber';
 import { CountryFlag } from './CountryFlag';
 import { formatNumber } from '@/lib/numbers';
 import { SITE } from '@/content/site';
+import { MAHFIL } from '@/content/mahfil';
 import { m } from 'motion/react';
 import { ScrollReveal, StaggerGroup, StaggerItem, EASE_SMOOTH } from './ScrollReveal';
 
@@ -35,11 +33,7 @@ export function LiveTracking() {
     totalFrames,
     pledgedAttendees,
     hasPledged,
-    userDistance,
-    isLocating,
-    locationError,
     recordPledge,
-    trackUserDistance,
   } = useLiveTracking();
 
   const regionNames = React.useMemo(() => typeof Intl.DisplayNames === 'function'
@@ -119,31 +113,21 @@ export function LiveTracking() {
       </div>
 
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Live Header: pulsing indicator + title */}
+        {/* Live Header: clean borderless live indicator + title */}
         <ScrollReveal y={14}>
           <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-9">
-            <span className="inline-flex items-center gap-2 mb-3 rounded-full border border-emerald-400/40 bg-emerald-500/10 px-3.5 py-1 text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.2em] text-emerald-700">
-              <span className="relative flex h-2.5 w-2.5">
+            <p className="inline-flex items-center gap-2 mb-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-700">
+              <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-500 opacity-70" />
-                <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
               </span>
               {lang === 'bn' ? 'লাইভ' : 'LIVE'}
-            </span>
+            </p>
             <h2
-              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.25] sm:leading-[1.2] mb-2 overflow-visible"
+              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2"
               style={{ color: 'var(--text-main)' }}
             >
-              {lang === 'bn' ? (
-                <>
-                  কে কোথা থেকে{' '}
-                  <span className="text-sky-700 font-bold block sm:inline-block sm:pr-4">যুক্ত হচ্ছেন</span>
-                </>
-              ) : (
-                <>
-                  Who Is Joining{' '}
-                  <span className="text-sky-700 font-bold block sm:inline-block sm:pr-4">From Where</span>
-                </>
-              )}
+              {lang === 'bn' ? 'কে কোথা থেকে যুক্ত হচ্ছেন' : 'Who Is Joining From Where'}
             </h2>
 
             <p
@@ -284,216 +268,131 @@ export function LiveTracking() {
           </ScrollReveal>
         )}
 
-        {/* 2-Column Unified Bento: Attendance Hub + Venue GPS Radar */}
-        <StaggerGroup staggerDelay={0.09} className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-stretch">
-          {/* Card A (7 Cols): Attendance Pledge Hub */}
-          <StaggerItem className="lg:col-span-7 flex">
-          <div
-            className="w-full catalis-card hover:translate-y-0! p-5 sm:p-6 lg:p-7 flex flex-col justify-between border shadow-lg"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-card)',
-            }}
-          >
-            <div>
-              {/* Card Header */}
-              <div className="flex items-center justify-between gap-3 mb-3.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-800 border border-sky-500/20">
-                  <CheckCircle className="w-3.5 h-3.5 text-sky-600" />
-                  <span>{lang === 'bn' ? 'অংশগ্রহণ নিশ্চিতকরণ' : 'Attendance Pledge'}</span>
-                </div>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200/80">
-                  {lang === 'bn' ? 'সবার জন্য উন্মুক্ত' : 'Open to All'}
-                </span>
-              </div>
-
-              <h3
-                className="font-serif text-lg sm:text-2xl font-bold leading-snug mb-2"
-                style={{ color: 'var(--text-main)' }}
-              >
-                {lang === 'bn'
-                  ? 'আপনি কি ৫ ডিসেম্বর মাহফিলে উপস্থিত থাকছেন?'
-                  : 'Are you attending the Grand Mahfil on 5 December?'}
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
-                {lang === 'bn'
-                  ? 'আপনার আসার ইচ্ছা এই ব্রাউজারে মনে রাখা হবে। আয়োজকদের সাথে যোগাযোগ করতে হেল্পলাইন দেখুন।'
-                  : 'Save your intention to attend on this browser. Contact the helpline to register with the organizers.'}
-              </p>
-
-              {/* Event Quick Info Box */}
-              <div
-                className="p-3.5 sm:p-4 rounded-2xl border space-y-2.5 mb-5"
-                style={{
-                  backgroundColor: 'var(--bg-surface-subtle)',
-                  borderColor: 'var(--border-subtle)',
-                }}
-              >
-                <div className="flex items-center gap-2.5 text-xs sm:text-sm font-semibold" style={{ color: 'var(--text-main)' }}>
-                  <Calendar className="w-4 h-4 text-sky-600 shrink-0" />
-                  <span>{lang === 'bn' ? '৫ ডিসেম্বর ২০২৬, শনিবার · বাদ যোহর' : 'Saturday, 5 December 2026 · After Zohr'}</span>
-                </div>
-                <div className="flex items-start gap-2.5 text-xs" style={{ color: 'var(--text-muted)' }}>
-                  <MapPin className="w-4 h-4 text-[var(--brand-blue-ink)] shrink-0 mt-0.5" />
-                  <span>{SITE.locationDetails[lang]}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Pledge Action Button / Status */}
-            <div>
-              {hasPledged ? (
-                <div className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl bg-teal-500/15 border border-teal-500/30 text-sky-800 font-bold text-xs sm:text-sm shadow-xs">
-                  <CheckCircle className="w-4 h-4 text-sky-600" />
-                  <span>
-                    {lang === 'bn'
-                      ? 'আলহামদুলিল্লাহ! এই ব্রাউজারে আপনার পছন্দ সংরক্ষিত হয়েছে'
-                      : 'Alhamdulillah! Your preference is saved in this browser'}
+        {/* 2-Column Unified Bento: Attendance Pledge + Venue Distance */}
+        <StaggerGroup staggerDelay={0.08} className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+          {/* Card A: Attendance Pledge */}
+          <StaggerItem className="flex">
+            <div
+              className="w-full catalis-card hover:translate-y-0! p-5 sm:p-6 flex flex-col justify-between border shadow-sm"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-card)',
+              }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800">
+                    <Users className="w-4 h-4 text-sky-600" />
+                    <span>{lang === 'bn' ? 'মাহফিলে উপস্থিতি' : 'Attending in Person'}</span>
                   </span>
+                  {pledgedAttendees !== null && (
+                    <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-800">
+                      {formatNumber(pledgedAttendees, lang)} {lang === 'bn' ? 'জন আসছেন' : 'attending'}
+                    </span>
+                  )}
                 </div>
-              ) : (
-                <button
-                  onClick={handlePledgeClick}
-                  className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-2xl font-bold text-xs sm:text-sm text-white shadow-md shadow-sky-950/15 hover:shadow-lg active:scale-98 transition-all cursor-pointer group"
-                  style={{
-                    background: 'var(--primary-gradient)',
-                  }}
+
+                <h3
+                  className="font-serif text-lg sm:text-2xl font-bold leading-snug"
+                  style={{ color: 'var(--text-main)' }}
                 >
-                  <span className="text-base group-hover:scale-125 transition-transform">✋</span>
-                  <span>{lang === 'bn' ? 'আমিও মাহফিলে আসছি ইনশাআল্লাহ' : "I Am Attending InshaAllah"}</span>
-                  <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full ml-1">
-                    {lang === 'bn' ? '১-ক্লিকে সম্মতি' : '1-click'}
-                  </span>
-                </button>
-              )}
+                  {lang === 'bn'
+                    ? 'আপনি কি মাহফিলে আসছেন?'
+                    : 'Planning to attend on 5 December?'}
+                </h3>
+
+                <p className="text-xs sm:text-sm leading-relaxed mt-1.5" style={{ color: 'var(--text-muted)' }}>
+                  {lang === 'bn'
+                    ? 'শনিবার, বাদ যোহর · মাদরাসা সংলগ্ন বালুর মাঠ, পাটওয়ারী বাজার'
+                    : 'Saturday after Zohr · Balur Math, Patwari Bazar, Faridganj'}
+                </p>
+              </div>
+
+              <div className="mt-5 pt-4 border-t" style={{ borderColor: 'var(--border-subtle)' }}>
+                {hasPledged ? (
+                  <div className="w-full flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-800 font-bold text-xs sm:text-sm">
+                    <CheckCircle className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span>
+                      {lang === 'bn'
+                        ? 'আলহামদুলিল্লাহ, আপনার উপস্থিতির কথা যুক্ত হয়েছে।'
+                        : 'Alhamdulillah, you are counted among the attendees.'}
+                    </span>
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={handlePledgeClick}
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold text-xs sm:text-sm text-white shadow-sm hover:shadow-md active:scale-98 transition-all cursor-pointer"
+                    style={{
+                      background: 'var(--primary-gradient)',
+                    }}
+                  >
+                    <CheckCircle className="w-4 h-4 text-sky-100" />
+                    <span>{lang === 'bn' ? 'ইনশাআল্লাহ আমি উপস্থিত থাকব' : 'InshaAllah, I Will Attend'}</span>
+                  </button>
+                )}
+              </div>
             </div>
-          </div>
           </StaggerItem>
 
-          {/* Card B (5 Cols): Live GPS Distance & Navigation Radar */}
-          <StaggerItem className="lg:col-span-5 flex">
-          <div
-            className="w-full catalis-card hover:translate-y-0! p-5 sm:p-6 lg:p-7 flex flex-col justify-between border shadow-lg"
-            style={{
-              backgroundColor: 'var(--bg-surface)',
-              borderColor: 'var(--border-card)',
-            }}
-          >
-            <div>
-              {/* Header */}
-              <div className="flex items-center justify-between gap-3 mb-3.5">
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-800 border border-sky-500/20">
-                  <Compass className="w-3.5 h-3.5 text-sky-600" />
-                  <span>{lang === 'bn' ? 'দূরত্ব ও দিকনির্ণয়' : 'Distance Radar'}</span>
+          {/* Card B: Next Year's Mahfil Date (2027) */}
+          <StaggerItem className="flex">
+            <div
+              className="w-full catalis-card hover:translate-y-0! p-5 sm:p-6 flex flex-col justify-between border shadow-sm"
+              style={{
+                backgroundColor: 'var(--bg-surface)',
+                borderColor: 'var(--border-card)',
+              }}
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="inline-flex items-center gap-1.5 text-xs font-bold text-sky-800">
+                    <Calendar className="w-4 h-4 text-sky-600" />
+                    <span>{lang === 'bn' ? 'আগামী বছরের মাহফিল' : 'Next Year’s Mahfil'}</span>
+                  </span>
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-sky-500/10 text-sky-800">
+                    {lang === 'bn' ? '২০২৭' : '2027'}
+                  </span>
                 </div>
-                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200/80">
-                  {lang === 'bn' ? 'স্মার্ট জিপিএস' : 'Smart GPS'}
-                </span>
+
+                <h3
+                  className="font-serif text-lg sm:text-2xl font-bold leading-snug"
+                  style={{ color: 'var(--text-main)' }}
+                >
+                  {MAHFIL.nextYearMahfil[lang]}
+                </h3>
+
+                <p className="text-xs sm:text-sm leading-relaxed mt-1.5" style={{ color: 'var(--text-muted)' }}>
+                  {lang === 'bn'
+                    ? 'ইনশাআল্লাহ আগামী বছরের বার্ষিক তাফসীরুল কুরআন মাহফিলের নির্ধারিত তারিখ।'
+                    : 'Scheduled date for next year’s Annual Tafsirul Quran Mahfil, InshaAllah.'}
+                </p>
               </div>
 
-              <h3
-                className="font-serif text-lg sm:text-2xl font-bold leading-snug mb-2"
-                style={{ color: 'var(--text-main)' }}
+              <div
+                className="mt-5 pt-4 border-t flex items-center justify-between gap-3"
+                style={{ borderColor: 'var(--border-subtle)' }}
               >
-                {lang === 'bn'
-                  ? 'আপনার অবস্থান থেকে মাহফিলের দূরত্ব'
-                  : 'Calculate Venue Distance'}
-              </h3>
-
-              <p className="text-xs sm:text-sm leading-relaxed mb-4" style={{ color: 'var(--text-muted)' }}>
-                {lang === 'bn'
-                  ? 'জিপিএস দিয়ে মাঠের পিন থেকে আপনার আনুমানিক সরলরেখার দূরত্ব দেখুন।'
-                  : 'Estimate straight-line distance to the venue pin from your current GPS location.'}
-              </p>
-
-              {/* Distance Result Radar Card */}
-              {userDistance !== null ? (
-                <div
-                  className="p-4 rounded-2xl border text-center my-4"
-                  style={{
-                    backgroundColor: 'var(--bg-surface-subtle)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  <span className="text-[10px] font-bold uppercase tracking-wider block mb-1 text-sky-600">
-                    {lang === 'bn' ? 'আনুমানিক সরলরেখার দূরত্ব' : 'Estimated Straight-Line Distance'}
-                  </span>
-                  <div className="font-serif text-3xl sm:text-4xl font-extrabold text-sky-700">
-                    <AnimatedNumber value={Math.round(userDistance)} /> {lang === 'bn' ? 'কি.মি.' : 'km'}
-                  </div>
-                  <span className="text-[11px] mt-1 block" style={{ color: 'var(--text-muted)' }}>
-                    {lang === 'bn'
-                      ? 'মাদরাসা সংলগ্ন বালুর মাঠ, পাটওয়ারী বাজার, ফরিদগঞ্জ — পিন যাচাই সাপেক্ষে'
-                      : 'Madrasah Sand Field, Patwari Bazar — approximate pin'}
-                  </span>
-                </div>
-              ) : (
-                <div
-                  className="p-4 rounded-2xl border text-center my-4"
-                  style={{
-                    backgroundColor: 'var(--bg-surface-subtle)',
-                    borderColor: 'var(--border-subtle)',
-                  }}
-                >
-                  <div className="w-10 h-10 rounded-full mx-auto mb-2 bg-sky-500/10 text-sky-600 flex items-center justify-center">
-                    <Navigation className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs font-bold block" style={{ color: 'var(--text-main)' }}>
-                    {lang === 'bn' ? 'দূরত্ব এখনো পরিমাপ করা হয়নি' : 'Distance not calculated yet'}
-                  </span>
-                  <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                    {lang === 'bn' ? 'নিচের বোতাম চেপে ১-ক্লিকে দূরত্ব জানুন' : 'Click below to detect distance'}
-                  </span>
-                </div>
-              )}
-
-              {locationError && (
-                <div role="alert" className="bg-sky-500/10 border border-sky-500/20 text-sky-700 text-xs rounded-xl p-2.5 mb-3">
-                  {locationError}
-                </div>
-              )}
-            </div>
-
-            {/* Action Buttons */}
-            <div className="space-y-2 pt-2">
-              <button
-                onClick={trackUserDistance}
-                disabled={isLocating}
-                className="w-full inline-flex items-center justify-center gap-2 py-3 px-5 rounded-2xl font-bold text-xs sm:text-sm text-white shadow-xs active:scale-98 transition-all cursor-pointer"
-                style={{
-                  background: 'var(--primary-gradient)',
-                }}
-              >
-                <Navigation className={`w-4 h-4 ${isLocating ? 'animate-spin' : ''}`} />
-                <span>
-                  {isLocating
-                    ? lang === 'bn'
-                      ? 'দূরত্ব হিসাব হচ্ছে...'
-                      : 'Calculating distance...'
-                    : lang === 'bn'
-                    ? 'আমার দূরত্ব মাপুন'
-                    : 'Check My Distance'}
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium min-w-0" style={{ color: 'var(--text-muted)' }}>
+                  <MapPin className="w-4 h-4 text-sky-600 shrink-0" />
+                  <span className="truncate">{SITE.location[lang]}</span>
                 </span>
-              </button>
-
-              <a
-                href={SITE.mapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl font-bold text-xs border shadow-2xs hover:bg-slate-100/60 active:scale-98 transition-all text-center"
-                style={{
-                  backgroundColor: 'var(--bg-surface)',
-                  borderColor: 'var(--border-subtle)',
-                  color: 'var(--text-main)',
-                }}
-              >
-                <MapPin className="w-3.5 h-3.5 text-[var(--brand-blue-ink)]" />
-                <span>{lang === 'bn' ? 'গুগল ম্যাপে দিকনির্ণয়' : 'Google Maps Directions'}</span>
-                <ExternalLink className="w-3 h-3 text-slate-400" />
-              </a>
+                <a
+                  href={SITE.mapUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="shrink-0 inline-flex items-center gap-1.5 py-2.5 px-4 rounded-xl font-bold text-xs border hover:bg-sky-50/60 active:scale-98 transition-all"
+                  style={{
+                    backgroundColor: 'var(--bg-surface)',
+                    borderColor: 'var(--border-subtle)',
+                    color: 'var(--text-main)',
+                  }}
+                >
+                  <span>{lang === 'bn' ? 'গুগল ম্যাপ' : 'Google Maps'}</span>
+                  <ExternalLink className="w-3.5 h-3.5 text-slate-400 shrink-0" />
+                </a>
+              </div>
             </div>
-          </div>
           </StaggerItem>
         </StaggerGroup>
       </div>

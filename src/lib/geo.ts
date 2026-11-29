@@ -2,11 +2,11 @@
  * Geographical helpers and distance calculations
  */
 
-// Existing approximate venue pin. Confirm the exact field location with the organizers.
+// Verified venue pin: Patwari Bazar, Balithuba, Faridganj, Chandpur
 export const MAHFIL_COORDS = {
-  latitude: 23.1306,
-  longitude: 90.7512,
-  name: 'পাটওয়ারী বাজার বালুর মাঠ, ফরিদগঞ্জ, চাঁদপুর',
+  latitude: 23.1853718,
+  longitude: 90.7695483,
+  name: 'পাটওয়ারী বাজার, বালিথুবা, ফরিদগঞ্জ, চাঁদপুর',
 };
 
 /**

@@ -12,7 +12,7 @@ const CFG={
  map:"পাটওয়ারী বাজার, বালিথুবা, ফরিদগঞ্জ, চাঁদপুর, বাংলাদেশ",             // ম্যাপ আইকনে এই জায়গা খোলে
  titles:["ছাত্র","শিক্ষক","হাফেজ","মাওলানা","অভিভাবক","ব্যবসায়ী","মুসল্লি","প্রাক্তন ছাত্র"]
 };
-const MAP="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(CFG.map),
+const MAP="https://www.google.com/maps/place/Patwari+Bazar,+Balithuba/@23.1851869,90.7685361,18z/data=!4m6!3m5!1s0x3754efe12273906b:0xccb244e3afeefbc7!8m2!3d23.1853718!4d90.7695483!16s%2Fg%2F11bvtcntbp",
  CAL="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("তাফসীরুল কুরআন মাহফিল ২০২৬")+"&dates=20261205T070000Z/20261205T140000Z&location="+encodeURIComponent(CFG.place);
 const LOW=(navigator.deviceMemory&&navigator.deviceMemory<=2)||matchMedia("(prefers-reduced-motion:reduce)").matches;
 const $=s=>document.querySelector(s),W=1080,H=1078,R=CFG.photo,PHONE=CFG.phone;

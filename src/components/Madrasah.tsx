@@ -18,7 +18,6 @@ import {
   Calendar,
   CheckCircle2,
 } from 'lucide-react';
-import { formatNumber } from '@/lib/numbers';
 import { useLanguage } from '@/context/LanguageContext';
 import { MADRASAH_INFO } from '@/content/madrasah';
 import { displayPhone, phoneHref } from '@/lib/phone';
@@ -61,19 +60,18 @@ export function Madrasah({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Section Header */}
         <ScrollReveal y={14}>
-          <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+              {t.madrasah.sectionTag[lang]}
+            </p>
             <h2
-              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug mb-2"
+              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2.5"
               style={{ color: 'var(--text-main)' }}
             >
               {t.madrasah.sectionTitle[lang]}
             </h2>
 
-            <p className="text-xs sm:text-sm font-semibold text-sky-700 mb-1">
-              {MADRASAH_INFO.slogan[lang]}
-            </p>
-
-            <p className="text-xs sm:text-sm max-w-2xl mx-auto" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs sm:text-sm font-medium max-w-xl mx-auto" style={{ color: 'var(--text-muted)' }}>
               {t.madrasah.sectionDesc[lang]}
             </p>
           </div>
@@ -103,9 +101,9 @@ export function Madrasah({
               </div>
 
               <div>
-                <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/15 text-sky-800 border border-sky-300/40 mb-2">
+                <p className="text-xs font-bold text-sky-700 mb-1">
                   {t.madrasah.admissionBadge[lang]}
-                </span>
+                </p>
                 <h3 className="text-lg sm:text-2xl font-bold mb-2 leading-snug text-balance" style={{ color: 'var(--text-main)' }}>
                   {lang === 'bn'
                     ? 'প্লে থেকে ৫ম শ্রেণি ও আন্তর্জাতিক হিফজুল কুরআনে ভর্তি'
@@ -113,8 +111,8 @@ export function Madrasah({
                 </h3>
                 <p className="text-xs sm:text-sm max-w-xl leading-relaxed" style={{ color: 'var(--text-muted)' }}>
                   {lang === 'bn'
-                    ? 'সন্তানের ভবিষ্যৎকে সুন্নাহসম্মত চরিত্র ও আধুনিক শিক্ষায় আলোকিত করতে ইক্বরা ইন্টারন্যাশনাল মাদরাসায় যোগাযোগ করুন।'
-                    : 'Secure your child’s holistic future with sound Islamic moral values and modern academic foundations.'}
+                    ? 'সুন্নাহসম্মত আদব-আখলাক ও মানসম্মত জেনারেল শিক্ষার সমন্বয়ে পাঠদান। ভর্তির তথ্যের জন্য কল করুন অথবা প্রসপেক্টাস দেখুন।'
+                    : 'Combining Islamic character education with strong general academics. Call or view the prospectus for admission details.'}
                 </p>
               </div>
             </div>
@@ -171,7 +169,7 @@ export function Madrasah({
           >
             <button
               onClick={() => { setHasSwitchedTab(true); setActiveTab('departments'); }}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-2.5 rounded-full text-[11px] sm:text-sm font-bold leading-tight text-center transition-all duration-300 cursor-pointer ${
+              className={`flex items-center justify-center px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold leading-tight text-center transition-all duration-300 cursor-pointer ${
                 activeTab === 'departments'
                   ? 'bg-slate-900 text-white shadow-md'
                   : 'hover:opacity-100 opacity-70'
@@ -181,16 +179,12 @@ export function Madrasah({
                 backgroundColor: activeTab === 'departments' ? 'var(--accent-primary)' : 'transparent',
               }}
             >
-              <BookOpen className="hidden sm:block w-4 h-4 text-sky-300 shrink-0" />
               <span>{lang === 'bn' ? 'শিক্ষাক্রম ও বিভাগসমূহ' : 'Academic Departments'}</span>
-              <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full ml-1 font-mono">
-                {formatNumber(MADRASAH_INFO.departments.length, lang)}
-              </span>
             </button>
 
             <button
               onClick={() => { setHasSwitchedTab(true); setActiveTab('facilities'); }}
-              className={`flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-6 py-2.5 rounded-full text-[11px] sm:text-sm font-bold leading-tight text-center transition-all duration-300 cursor-pointer ${
+              className={`flex items-center justify-center px-3 sm:px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold leading-tight text-center transition-all duration-300 cursor-pointer ${
                 activeTab === 'facilities'
                   ? 'bg-slate-900 text-white shadow-md'
                   : 'hover:opacity-100 opacity-70'
@@ -200,11 +194,7 @@ export function Madrasah({
                 backgroundColor: activeTab === 'facilities' ? 'var(--accent-primary)' : 'transparent',
               }}
             >
-              <Building2 className="hidden sm:block w-4 h-4 text-cyan-300 shrink-0" />
               <span>{lang === 'bn' ? 'ক্যাম্পাস সুযোগ-সুবিধা' : 'Campus Facilities'}</span>
-              <span className="text-[10px] bg-white/20 px-2 py-0.5 rounded-full ml-1 font-mono">
-                {formatNumber(MADRASAH_INFO.facilities.length, lang)}
-              </span>
             </button>
           </div>
         </div>

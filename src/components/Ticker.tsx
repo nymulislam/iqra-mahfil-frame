@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useRef, useCallback, useEffect } from 'react';
 import {
   BookOpen,
   Bell,
@@ -20,6 +20,35 @@ import { SITE } from '@/content/site';
 
 export function Ticker() {
   const { lang } = useLanguage();
+  const marqueeRef = useRef<HTMLDivElement>(null);
+  const rampRafRef = useRef<number>(0);
+
+  useEffect(() => {
+    return () => {
+      if (rampRafRef.current) window.cancelAnimationFrame(rampRafRef.current);
+    };
+  }, []);
+
+  const rampRate = useCallback((targetRate: number) => {
+    const anim = marqueeRef.current?.getAnimations?.()[0];
+    if (!anim) return;
+    if (rampRafRef.current) window.cancelAnimationFrame(rampRafRef.current);
+    const startRate = anim.playbackRate;
+    const startTime = performance.now();
+    const duration = 260;
+
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      anim.playbackRate = startRate + (targetRate - startRate) * eased;
+      if (progress < 1) {
+        rampRafRef.current = window.requestAnimationFrame(step);
+      } else {
+        rampRafRef.current = 0;
+      }
+    };
+    rampRafRef.current = window.requestAnimationFrame(step);
+  }, []);
 
   const items = [
     {
@@ -27,14 +56,14 @@ export function Ticker() {
       tag: lang === 'bn' ? 'ঐতিহাসিক সম্মেলন' : 'Grand Conference',
       text: MAHFIL.title[lang],
       highlight: true,
-      href: '#mahfil',
+      href: '#hero',
     },
     {
       icon: <Bell className="w-3.5 h-3.5 text-sky-300 shrink-0" />,
       tag: lang === 'bn' ? 'দাওয়াত' : 'Invitation',
       text: MAHFIL.slogan[lang],
       highlight: true,
-      href: '#mahfil',
+      href: '#live',
     },
     {
       icon: <Calendar className="w-3.5 h-3.5 shrink-0" />,
@@ -42,7 +71,7 @@ export function Ticker() {
       tag: lang === 'bn' ? 'পরবর্তী মাহফিল ২০২৭' : 'Next Year 2027',
       text: lang === 'bn' ? `ইনশাআল্লাহ আগামী বছর মাহফিল: ${MAHFIL.nextYearMahfil.bn}` : `Next Year Annual Mahfil: ${MAHFIL.nextYearMahfil.en}`,
       highlight: true,
-      href: '#mahfil',
+      href: '#hero',
     },
     {
       icon: <Calendar className="w-3.5 h-3.5 shrink-0" />,
@@ -50,14 +79,14 @@ export function Ticker() {
       tag: lang === 'bn' ? 'তারিখ' : 'Date',
       text: MAHFIL.dateDisplay[lang],
       highlight: false,
-      href: '#mahfil',
+      href: '#hero',
     },
     {
       icon: <Clock className="w-3.5 h-3.5 text-sky-400 shrink-0" />,
       tag: lang === 'bn' ? 'সময়' : 'Time',
       text: MAHFIL.timeDisplay[lang],
       highlight: false,
-      href: '#mahfil',
+      href: '#hero',
     },
     {
       icon: <MapPin className="w-3.5 h-3.5 text-teal-400 shrink-0" />,
@@ -117,27 +146,29 @@ export function Ticker() {
       aria-label="Mahfil Announcements Ticker"
     >
       <div className="flex items-center">
-        {/* Fixed Left Badge: Live News Pill */}
-        <div
-          className="relative z-10 shrink-0 flex items-center gap-1.5 sm:gap-2 pl-2.5 sm:pl-5 pr-3 sm:pr-4 py-1 border-r shadow-md"
-          style={{
-            backgroundColor: 'var(--ticker-bg)',
-            borderColor: 'var(--border-subtle)',
-          }}
-        >
-          <span className="relative flex h-2 w-2 sm:h-2.5 sm:w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full brand-live-dot opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 sm:h-2.5 sm:w-2.5 brand-live-dot"></span>
-          </span>
-          <span className="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase text-white flex items-center gap-1.5">
+        {/* Fixed Left Badge: Clean Rounded Live Notice Pill */}
+        <div className="relative z-10 shrink-0 pl-2.5 sm:pl-4 pr-1">
+          <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 shadow-xs">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full brand-live-dot opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 brand-live-dot" />
+            </span>
             <Volume2 className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-            <span>{lang === 'bn' ? 'ঘোষণা' : 'Notice'}</span>
-          </span>
+            <span className="font-extrabold text-[11px] sm:text-xs tracking-wider uppercase text-white">
+              {lang === 'bn' ? 'ঘোষণা' : 'Notice'}
+            </span>
+          </div>
         </div>
 
-        {/* Marquee Glide Track */}
-        <div className="flex-1 overflow-hidden relative">
-          <div className="animate-marquee flex items-center">
+        {/* Marquee Glide Track with Soft Edge Mask & Smooth Hover Slowdown */}
+        <div
+          className="flex-1 overflow-hidden relative ticker-track-mask py-0.5"
+          onMouseEnter={() => rampRate(0.15)}
+          onMouseLeave={() => rampRate(1)}
+          onFocusCapture={() => rampRate(0)}
+          onBlurCapture={() => rampRate(1)}
+        >
+          <div ref={marqueeRef} className="animate-marquee flex items-center">
             {/* Set 1 */}
             <div className="flex items-center gap-5 pr-5 shrink-0">
               {items.map((item, idx) => (
@@ -146,7 +177,7 @@ export function Ticker() {
                   href={item.href}
                   target={item.external ? '_blank' : '_self'}
                   rel={item.external ? 'noopener noreferrer' : undefined}
-                  className={`inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-transform hover:scale-105 ${
+                  className={`inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-200 hover:bg-white/18 hover:border-sky-300/45 ${
                     item.dateStyle ?? (item.highlight
                       ? 'bg-white/10 text-white border-white/20 shadow-xs'
                       : 'bg-black/20 text-slate-200 border-white/10')
@@ -170,7 +201,7 @@ export function Ticker() {
                   tabIndex={-1}
                   target={item.external ? '_blank' : '_self'}
                   rel={item.external ? 'noopener noreferrer' : undefined}
-                  className={`inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-transform hover:scale-105 ${
+                  className={`inline-flex items-center gap-2.5 px-3 py-1.5 rounded-full text-xs font-semibold border transition-colors duration-200 hover:bg-white/18 hover:border-sky-300/45 ${
                     item.dateStyle ?? (item.highlight
                       ? 'bg-white/10 text-white border-white/20 shadow-xs'
                       : 'bg-black/20 text-slate-200 border-white/10')

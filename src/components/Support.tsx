@@ -15,7 +15,7 @@ export function Support() {
   return (
     <section
       id="support"
-      className="py-16 md:py-24 relative overflow-hidden border-t bg-islamic-pattern transition-colors duration-500"
+      className="py-12 sm:py-16 md:py-20 relative overflow-hidden border-t bg-islamic-pattern transition-colors duration-500"
       style={{
         borderColor: 'var(--border-subtle)',
       }}
@@ -23,14 +23,17 @@ export function Support() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <ScrollReveal y={14}>
-          <div className="text-center max-w-2xl mx-auto mb-12">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+              {t.support.sectionTag[lang]}
+            </p>
             <h2
-              className="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.15] mb-4"
+              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2.5"
               style={{ color: 'var(--text-main)' }}
             >
               {t.support.sectionTitle[lang]}
             </h2>
-            <p className="text-base max-w-xl mx-auto" style={{ color: 'var(--text-muted)' }}>
+            <p className="text-xs sm:text-sm max-w-xl mx-auto leading-relaxed" style={{ color: 'var(--text-muted)' }}>
               {t.support.sectionDesc[lang]}
             </p>
           </div>

@@ -8,23 +8,38 @@ import { useFrameModal } from '@/context/FrameModalContext';
 export function TabBar() {
   const { lang, t } = useLanguage();
   const { isFrameModalOpen, openFrameModal } = useFrameModal();
-  const [activeTab, setActiveTab] = useState<string>('mahfil');
+  const [activeTab, setActiveTab] = useState<string>('hero');
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['sponsor', 'support', 'madrasah', 'live', 'frame', 'speakers', 'banner', 'mahfil'];
-      const scrollY = window.scrollY + 200;
+      const scrollY = window.scrollY + 220;
+      const speakersEl = document.getElementById('speakers');
+      if (!speakersEl || scrollY < speakersEl.offsetTop) {
+        setActiveTab('hero');
+        return;
+      }
 
-      for (const id of sections) {
-        const el = document.getElementById(id);
+      const sections: Array<{ id: string; tab: string }> = [
+        { id: 'sponsor', tab: 'sponsor' },
+        { id: 'support', tab: 'sponsor' },
+        { id: 'madrasah', tab: 'madrasah' },
+        { id: 'banner', tab: 'speakers' },
+        { id: 'live', tab: 'speakers' },
+        { id: 'frame', tab: 'speakers' },
+        { id: 'speakers', tab: 'speakers' },
+      ];
+
+      for (const item of sections) {
+        const el = document.getElementById(item.id);
         if (el && el.offsetTop <= scrollY) {
-          setActiveTab(id);
+          setActiveTab(item.tab);
           return;
         }
       }
-      setActiveTab('mahfil');
+      setActiveTab('hero');
     };
 
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
@@ -33,7 +48,7 @@ export function TabBar() {
   if (isFrameModalOpen) return null;
 
   const tabs = [
-    { id: 'mahfil', label: t.nav.mahfil[lang], icon: BookOpen, href: '#mahfil' },
+    { id: 'hero', label: t.nav.mahfil[lang], icon: BookOpen, href: '#hero' },
     { id: 'speakers', label: t.nav.speakers[lang], icon: Users, href: '#speakers' },
     { id: 'frame', label: t.nav.frame[lang], icon: Camera, href: '#frame', isCenter: true },
     { id: 'madrasah', label: t.nav.madrasah[lang], icon: GraduationCap, href: '#madrasah' },

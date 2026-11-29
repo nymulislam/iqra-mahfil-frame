@@ -15,6 +15,7 @@ import {
   MapPin,
   X,
   Award,
+  Globe,
 } from 'lucide-react';
 import { useLanguage } from '@/context/LanguageContext';
 import { displayPhone, phoneHref } from '@/lib/phone';
@@ -34,14 +35,14 @@ export function Nav() {
       setIsScrolled(scrollY > 20);
 
       // When near top (Hero / Countdown area), NO section should be active
-      const mahfilEl = document.getElementById('mahfil');
-      if (!mahfilEl || scrollY < mahfilEl.offsetTop - 280) {
+      const firstEl = document.getElementById('speakers');
+      if (!firstEl || scrollY < firstEl.offsetTop - 280) {
         setActiveSection('');
         return;
       }
 
       // Check sections from bottom to top for accurate highlight
-      const sections = ['sponsor', 'support', 'madrasah', 'live', 'frame', 'speakers', 'banner', 'mahfil'];
+      const sections = ['sponsor', 'support', 'madrasah', 'banner', 'live', 'frame', 'speakers'];
       const scrollPos = scrollY + 220;
 
       for (const id of sections) {
@@ -87,10 +88,10 @@ export function Nav() {
   }, [showHelpline]);
 
   const navLinks = [
-    { id: 'mahfil', label: t.nav.mahfil[lang], href: '#mahfil', icon: BookOpen },
-    { id: 'banner', label: t.nav.banner[lang], href: '#banner', icon: ImageIcon },
     { id: 'speakers', label: t.nav.speakers[lang], href: '#speakers', icon: Users },
     { id: 'frame', label: t.nav.frame[lang], href: '#frame', icon: Camera },
+    { id: 'live', label: t.nav.live[lang], href: '#live', icon: Globe },
+    { id: 'banner', label: t.nav.banner[lang], href: '#banner', icon: ImageIcon },
     { id: 'madrasah', label: t.nav.madrasah[lang], href: '#madrasah', icon: GraduationCap },
     { id: 'support', label: t.nav.support[lang], href: '#support', icon: Heart },
     { id: 'sponsor', label: lang === 'bn' ? 'স্পনসর' : 'Sponsor', href: '#sponsor', icon: Award },

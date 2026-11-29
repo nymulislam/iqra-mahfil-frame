@@ -1,5 +1,3 @@
-import { MAHFIL_COORDS } from '@/lib/geo';
-
 const CONTACT_PHONES = ['01710-516985', '01797-091817'];
 
 export const SITE = {
@@ -26,7 +24,7 @@ export const SITE = {
   phones: CONTACT_PHONES,
   email: 'iqramadrasa25@gmail.com',
   facebook: 'https://www.facebook.com/iqramadrasah25',
-  mapUrl: `https://www.google.com/maps/dir/?api=1&destination=${MAHFIL_COORDS.latitude},${MAHFIL_COORDS.longitude}`,
+  mapUrl: 'https://www.google.com/maps/place/Patwari+Bazar,+Balithuba/@23.1851869,90.7685361,18z/data=!4m6!3m5!1s0x3754efe12273906b:0xccb244e3afeefbc7!8m2!3d23.1853718!4d90.7695483!16s%2Fg%2F11bvtcntbp',
   url: 'https://iqra.annujum.org',
   logo: '/assets/logo.png',
   donation: {

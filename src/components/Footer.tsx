@@ -16,11 +16,11 @@ export function Footer() {
   const { scrollToTop } = useSmoothScroll();
 
   const navLinks = [
-    { label: t.nav.mahfil[lang], href: '#mahfil' },
-    { label: t.nav.banner[lang], href: '#banner' },
+    { label: t.nav.mahfil[lang], href: '#hero' },
     { label: lang === 'bn' ? 'বক্তাবৃন্দ' : 'Scholars', href: '#speakers' },
     { label: t.nav.frame[lang], href: '#frame' },
     { label: t.nav.live[lang], href: '#live' },
+    { label: t.nav.banner[lang], href: '#banner' },
     { label: t.nav.madrasah[lang], href: '#madrasah' },
     { label: t.nav.support[lang], href: '#support' },
     { label: lang === 'bn' ? 'স্পনসর' : 'Sponsor', href: '#sponsor' },

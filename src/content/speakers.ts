@@ -7,6 +7,10 @@ export const SPEAKERS: Speaker[] = [
       bn: 'উস্তাযুল হুফ্ফাজ শায়খ আব্দুল হক',
       en: 'Ustazul Huffaz Shaykh Abdul Haque',
     },
+    mobileName: {
+      bn: 'শায়খ আব্দুল হক',
+      en: 'Shaykh Abdul Haque',
+    },
     title: {
       bn: 'চেয়ারম্যান, হুফফাজুল কুরআন ফাউন্ডেশন বাংলাদেশ',
       en: 'Chairman, Huffazul Quran Foundation Bangladesh',
@@ -35,6 +39,10 @@ export const SPEAKERS: Speaker[] = [
     name: {
       bn: 'শাইখুল হাদিস আল্লামা আশেকে এলাহী',
       en: 'Shaykhul Hadith Allama Asheke Elahi',
+    },
+    mobileName: {
+      bn: 'আল্লামা আশেকে এলাহী',
+      en: 'Allama Asheke Elahi',
     },
     title: {
       bn: 'পীর সাহেব উজানী, কচুয়া, চাঁদপুর',

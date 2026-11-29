@@ -69,7 +69,8 @@ export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
     try {
       pledgeRef.current = localStorage.getItem('iqra_has_pledged') === 'true';
       setHasPledged(pledgeRef.current);
-      const saved = localStorage.getItem('iqra_user_distance');
+      localStorage.removeItem('iqra_user_distance');
+      const saved = localStorage.getItem('iqra_user_distance_v2');
       if (saved && Number.isFinite(Number(saved)) && Number(saved) >= 0) setUserDistance(Number(saved));
     } catch { /* Storage is optional. */ }
 
@@ -164,7 +165,7 @@ export const LiveTrackingProvider = ({ children }: { children: ReactNode }) => {
         setUserDistance(dist);
         setIsLocating(false);
         try {
-          localStorage.setItem('iqra_user_distance', String(dist));
+          localStorage.setItem('iqra_user_distance_v2', String(dist));
         } catch {
           // ignore
         }

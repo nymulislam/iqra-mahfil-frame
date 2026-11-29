@@ -3,6 +3,7 @@ export type Language = 'bn' | 'en';
 export interface Speaker {
   id: string;
   name: { bn: string; en: string };
+  mobileName?: { bn: string; en: string };
   title: { bn: string; en: string };
   role: { bn: string; en: string };
   affiliation: { bn: string; en: string };

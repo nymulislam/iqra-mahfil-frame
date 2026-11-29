@@ -7,9 +7,7 @@ import {
   MapPin,
   CheckCircle2,
   ExternalLink,
-  Plane,
   Eye,
-  Award,
 } from 'lucide-react';
 import { displayPhone, phoneHref } from '@/lib/phone';
 import { useLanguage } from '@/context/LanguageContext';
@@ -28,9 +26,9 @@ export function Sponsor({ onOpenCard }: SponsorProps) {
   return (
     <section
       id="sponsor"
-      className="py-10 sm:py-16 md:py-20 relative overflow-hidden border-b transition-colors duration-500"
+      className="py-12 sm:py-16 md:py-20 relative overflow-hidden border-b transition-colors duration-500"
       style={{
-        backgroundColor: 'var(--bg-page)',
+        background: 'linear-gradient(180deg, #ffffff 0%, var(--bg-page) 100%)',
         borderColor: 'var(--border-subtle)',
       }}
     >
@@ -48,15 +46,15 @@ export function Sponsor({ onOpenCard }: SponsorProps) {
       <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Compact Section Header */}
         <ScrollReveal y={14}>
-          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-10">
+          <div className="text-center max-w-2xl mx-auto mb-6 sm:mb-9">
+            <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-sky-700">
+              {lang === 'bn' ? 'হজ্ব ও উমরাহ সহযোগী' : 'Hajj & Umrah Partner'}
+            </p>
             <h2
-              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.25] sm:leading-[1.2] mb-1.5 sm:mb-2 overflow-visible"
+              className="font-serif text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-2"
               style={{ color: 'var(--text-main)' }}
             >
-              {sponsor.name[lang]}{' '}
-              <span className="text-sky-700 font-bold block sm:inline-block sm:pr-4">
-                {lang === 'bn' ? '• হজ্ব ও উমরাহ' : '• Hajj & Umrah'}
-              </span>
+              {sponsor.name[lang]}
             </h2>
 
             <p
@@ -95,18 +93,14 @@ export function Sponsor({ onOpenCard }: SponsorProps) {
                   </div>
 
                   <div className="min-w-0">
-                    <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-teal-500/10 text-sky-800 border border-teal-500/20 mb-1">
-                      <Plane className="w-3 h-3 text-sky-600" />
-                      <span>{lang === 'bn' ? 'বিশ্বস্ত হজ্ব কাফেলা' : 'Trusted Pilgrimage Agency'}</span>
-                    </span>
                     <h3
                       className="font-serif text-base sm:text-2xl font-bold leading-tight truncate"
                       style={{ color: 'var(--text-main)' }}
                     >
                       {sponsor.name[lang]}
                     </h3>
-                    <p className="hidden sm:block text-xs text-sky-700 font-semibold mt-0.5">
-                      {lang === 'bn' ? 'সঠিকভাবে হজ্ব ও উমরাহ পালনের বিশ্বস্ত সহযোগী' : 'Hajj & Umrah Pilgrim Services'}
+                    <p className="text-xs text-sky-700 font-semibold mt-0.5">
+                      {lang === 'bn' ? 'হজ্ব ও উমরাহ কাফেলা' : 'Hajj & Umrah Pilgrim Services'}
                     </p>
                   </div>
                 </div>
@@ -194,16 +188,9 @@ export function Sponsor({ onOpenCard }: SponsorProps) {
                   borderColor: 'var(--border-card)',
                 }}
               >
-                {/* Director Header Badge */}
-                <div className="flex items-center justify-between mb-3 sm:mb-4">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 rounded-full text-[10px] sm:text-[11px] font-bold bg-sky-500/15 text-sky-800 border border-sky-400/30">
-                    <Award className="w-3.5 h-3.5 text-sky-600" />
-                    <span>{lang === 'bn' ? 'স্পনসর ও পরিচালক' : 'Sponsor & Director'}</span>
-                  </span>
-                  <span className="text-[10px] text-slate-500 font-mono">
-                    {lang === 'bn' ? 'ইক্বরা শুভাকাঙ্ক্ষী' : 'Patron'}
-                  </span>
-                </div>
+                <p className="text-xs font-bold uppercase tracking-wider text-sky-700 mb-3">
+                  {lang === 'bn' ? 'পরিচালক পরিচিতি' : 'Director'}
+                </p>
 
                 <div className="flex flex-row items-center sm:items-start gap-3.5 sm:gap-4 mb-3.5 sm:mb-4 text-left">
                   {/* Director Portrait with Specular Sky Ring */}

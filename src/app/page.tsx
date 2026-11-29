@@ -5,7 +5,6 @@ import { Nav } from '@/components/Nav';
 import { Hero } from '@/components/Hero';
 import { Ticker } from '@/components/Ticker';
 import { FrameStudio } from '@/components/studio/FrameStudio';
-import { MahfilDetails } from '@/components/MahfilDetails';
 import { BannerPreview } from '@/components/BannerPreview';
 import { LiveTracking } from '@/components/LiveTracking';
 import { ActivityToast } from '@/components/ActivityToast';
@@ -74,28 +73,25 @@ export default function HomePage() {
         {/* Seamless Scrolling Ticker Strip */}
         <Ticker />
 
-        {/* 2. Highlighted Mahfil Overview Bento (Date, Venue & Supervision) */}
-        <MahfilDetails onOpenBanner={openBanner} onOpenCalendar={openCalendar} />
-
-        {/* 3. Official Mahfil Banner & Poster Dual-Pane Showcase */}
-        <BannerPreview onOpenLightbox={openBanner} />
-
-        {/* 4. Invited Keynote Scholars & Organizers */}
+        {/* 2. Invited Keynote Scholars & Organizers */}
         <Speakers />
 
-        {/* 5. Viral Keepsake Frame Studio */}
+        {/* 3. Viral Keepsake Frame Studio */}
         <FrameStudio />
 
-        {/* 6. Ultra-Premium Live Community Pulse & GPS Distance Radar */}
+        {/* 4. Ultra-Premium Live Community Pulse & GPS Distance Radar */}
         <LiveTracking />
 
-        {/* 7. Madrasah Departments & Admissions 2027 */}
+        {/* 5. Official Mahfil Banner & Poster Dual-Pane Showcase */}
+        <BannerPreview onOpenLightbox={openBanner} />
+
+        {/* 6. Madrasah Departments & Admissions 2027 */}
         <Madrasah onOpenBrochure={openBrochure} onOpenCalendar={openCalendar} />
 
-        {/* 8. Sadaqah Jariyah & Support */}
+        {/* 7. Sadaqah Jariyah & Support */}
         <Support />
 
-        {/* 9. Official Travel Partner & Sponsor: Ar-Rahman Travels (Hajj & Umrah) */}
+        {/* 8. Official Travel Partner & Sponsor: Ar-Rahman Travels (Hajj & Umrah) */}
         <Sponsor onOpenCard={openSponsorCard} />
       </main>
 
