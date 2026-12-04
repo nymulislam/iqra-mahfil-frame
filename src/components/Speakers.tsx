@@ -186,8 +186,8 @@ export function Speakers() {
   const [showAllMobile, setShowAllMobile] = useState(false);
   useScrollLock(Boolean(selectedProfile));
 
-  const featuredSpeakers = SPEAKERS.slice(0, 4);
-  const otherSpeakers = SPEAKERS.slice(4);
+  const featuredSpeakers = SPEAKERS.slice(0, 2);
+  const otherSpeakers = SPEAKERS.slice(2);
 
   return (
     <section
@@ -218,9 +218,9 @@ export function Speakers() {
         </div>
         </ScrollReveal>
 
-        {/* --- UNIFIED SPEAKERS GRID (Zero Scroll-Lock, Symmetrical 2x2 + 2x3 Flow) --- */}
+        {/* --- UNIFIED SPEAKERS GRID (Symmetrical 2 + 3x3 Flow) --- */}
         <div>
-          {/* Featured Keynote Scholars (2x2 on Desktop/Tablet, 1-col on Mobile) */}
+          {/* Top Featured Scholars (2-col on Tablet/Desktop, 1-col on Mobile) */}
           <StaggerGroup staggerDelay={0.06} className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
             {featuredSpeakers.map((spk) => (
               <StaggerItem key={spk.id} className="flex">
@@ -235,25 +235,32 @@ export function Speakers() {
             ))}
           </StaggerGroup>
 
-          {/* Remaining 6 Eminent Scholars: Full Symmetrical Grid on Tablet/Desktop */}
+          {/* Remaining 9 Eminent Scholars: 3x3 Grid on Desktop, Balanced 2-col on Tablet */}
           <StaggerGroup
             staggerDelay={0.05}
             className="hidden sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mt-4 sm:mt-5"
           >
-            {otherSpeakers.map((spk) => (
-              <StaggerItem key={spk.id} className="flex">
-                <ScholarCard
-                  spk={spk}
-                  lang={lang}
-                  featured={false}
-                  colClass="w-full"
-                  onSelect={(s) => setSelectedProfile(s)}
-                />
-              </StaggerItem>
-            ))}
+            {otherSpeakers.map((spk, idx) => {
+              const isOddTabletLast =
+                otherSpeakers.length % 2 === 1 && idx === otherSpeakers.length - 1;
+              return (
+                <StaggerItem
+                  key={spk.id}
+                  className={`flex ${isOddTabletLast ? 'sm:col-span-2 lg:col-span-1' : ''}`}
+                >
+                  <ScholarCard
+                    spk={spk}
+                    lang={lang}
+                    featured={false}
+                    colClass="w-full"
+                    onSelect={(s) => setSelectedProfile(s)}
+                  />
+                </StaggerItem>
+              );
+            })}
           </StaggerGroup>
 
-          {/* Mobile Progressive Disclosure for Remaining 6 Scholars */}
+          {/* Mobile Progressive Disclosure for Remaining Scholars */}
           <div className="sm:hidden mt-3.5">
             <AnimatePresence initial={false}>
               {showAllMobile && (

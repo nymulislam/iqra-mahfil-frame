@@ -259,6 +259,35 @@ export const SPEAKERS: Speaker[] = [
     highlight: true,
   },
   {
+    id: 'hafiz-mohammad-zakaria',
+    name: {
+      bn: 'বিশ্বজয়ী হাফেজ মোহাম্মাদ জাকারিয়া',
+      en: 'World Champion Hafiz Mohammad Zakaria',
+    },
+    title: {
+      bn: 'দুবাই (ক্বিরাতে ১ম) ও মিশর আন্তর্জাতিক কুরআন প্রতিযোগিতার বিজয়ী',
+      en: '1st in Qirat (Dubai) & International Quran Awardee (Egypt)',
+    },
+    role: {
+      bn: 'সুমধুর কণ্ঠে পবিত্র কুরআনের তিলাওয়াত',
+      en: 'Melodious Quranic Recitation & Qirat',
+    },
+    affiliation: {
+      bn: 'বহুবার আন্তর্জাতিক পুরস্কারপ্রাপ্ত হাফেজ ও ক্বারী',
+      en: 'Multi-Awarded International Hafiz & Qari',
+    },
+    badge: {
+      bn: 'বিশ্বজয়ী হাফেজ',
+      en: 'World Champion',
+    },
+    photo: '/assets/speakers/hafiz-mohammad-zakaria.jpg',
+    topic: {
+      bn: 'মনোমুগ্ধকর ক্বিরাত পরিবেশনা',
+      en: 'Heart-touching Qirat Recitation',
+    },
+    highlight: true,
+  },
+  {
     id: 'qari-abu-talha',
     name: {
       bn: 'আন্তর্জাতিক ক্বারী আবু তালহা বিন মিজান',
